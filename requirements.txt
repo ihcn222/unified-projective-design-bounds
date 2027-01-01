@@ -1,0 +1,2 @@
+# Exact rational symbolic verification requires only SymPy (no SDP/LP solvers or floating-point backends).
+sympy>=1.12

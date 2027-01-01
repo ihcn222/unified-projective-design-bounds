@@ -1,0 +1,808 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,62,110}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={A Unified Closed-Form Rational Lower Bound for Weighted Real Projective Designs via Two O(d)-Equivariant Moment Inequalities},
+  pdfauthor={Yasuyuki Tanaka}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Nuni}{N_{\mathrm{uni}}}
+
+\title{\textbf{A Unified Closed-Form Rational Lower Bound for Weighted Real Projective Designs via Two $O(d)$-Equivariant Moment Inequalities}}
+\author{Yasuyuki Tanaka\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0002-6706-4562}{0009-0002-6706-4562}. DOI: \href{https://doi.org/10.5281/zenodo.25853353}{10.5281/zenodo.25853353}. Verification code: \url{https://github.com/ihcn222/unified-projective-design-bounds}.}}
+\date{January 1, 2027 \quad (\texttt{v1.0.0})}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We establish an explicit, closed-form rational lower bound on the cardinality $N$ of any positively weighted projective $s$-design on $\RP^{d-1}$ (equivalently, any positively weighted antipodal spherical $2s$-design of $2N$ points, i.e., $N$ antipodal pairs with weights $w_i/2$ at $\pm x_i$, on $S^{d-1}$) for all integers $d \ge 4$ and $s \ge 2$ \emph{whenever $Q(d,s) > 0$}, where $Q(d,s)$ is an explicit quartic polynomial in $d$ that is unconditionally positive for all $s \ge 3$ and $4 \le d \le s^2 - 1$.
+Combining the weighted Hadamard--Schur inequality for the degree-$2$ zonal kernel $P_2$ with two $O(d)$-equivariant moment-matrix positivity constraints—the $(2,1)$ isotypic block of $M_{s+1} \otimes M_{s+2}^{\mathrm{schur}}$ and the $(s+4,1)$ isotypic block of $M_{s+1} \otimes (a_{2s+2} a_{2s+2}^{\mathsf{T}})$—we eliminate the cubic trace invariant $\Tr(A^3)$ and the $(2s+2)$-moment norm $\|a_{2s+2}\|_2^2$ algebraically, with no semidefinite programming, no floating-point arithmetic, and no equal-weight restriction.
+For $s \ge 3$ and $4 \le d \le s^2 - 2$, the resulting bound strictly improves upon the classical Fisher bound $D_s(d) = \binom{d+s-1}{s}$; at the boundary $d = s^2 - 1$, it meets $D_s(d)$ (consistently recovering the known tight designs $E_8$ at $(d,2s)=(8,6)$ and the Leech lattice $\Lambda_{24}$ at $(d,2s)=(24,10)$); at the interior point $(d,2s)=(4,10)$, it meets the minimal $600$-cell cardinality $N=60$; and in eight spaces across spherical strengths $t = 2s \in \{6,8\}$ ($4 \le d \le 7$), it surpasses the full $1$-dimensional Delsarte linear programming bound (certified independently in exact rational arithmetic over all degrees).
+In addition, we prove a universal one-line $\mathfrak{so}(d)$ Casimir spectral upper bound $A(a_{2a}) \preceq \frac{a+d-2}{a}\,I$ for all $I + A(a_{2a}) \succeq 0$, and establish an exact exhaustion theorem on $\RP^5(6,6)$ showing that $c_{\mathrm{cap}}^{(7,1)} = 143/35$ is the unique global minimum among all irreducible components of $H_4(S^5) \otimes H_8(S^5)$ yielding a negative $\Tr(A^3)$-coefficient (cubic upper cap), thereby rigorously delimiting scalar degree-$2$ Matrix-SOS cubic caps within the fixed $P_2$--$(2,1)$ elimination.
+\end{abstract}
+
+\noindent\textbf{Keywords:} real projective designs, spherical designs, harmonic analysis on spheres, $O(d)$-equivariant moment matrices, Casimir spectral bound, Dougall ${}_5F_4(1)$ summation, Pfaff--Saalsch\"utz ${}_3F_2(1)$.
+
+\noindent\textbf{MSC 2020:} 05B30, 52C17, 33C20, 20C30, 90C22.
+
+\section{Introduction and Main Theorem}
+
+Let $S^{d-1} \subset \R^d$ denote the unit sphere equipped with the normalized $O(d)$-invariant surface measure $\sigma$ ($\sigma(S^{d-1})=1$). A finite weighted subset $\{(x_i, w_i)\}_{i=1}^{N} \subset \RP^{d-1} \times \R_{>0}$ of $N$ lines with $\sum_{i=1}^{N} w_i = 1$—identified via its antipodal lift with $2N$ points $\{\pm x_i\}_{i=1}^N \subset S^{d-1}$ carrying weights $w_i/2$ at both $x_i$ and $-x_i$—is a \emph{weighted projective $s$-design} (equivalently, a weighted antipodal spherical $2s$-design, and in fact a $(2s+1)$-design since all odd polynomials integrate to $0$) if
+\begin{equation}
+  \sum_{i=1}^{N} w_i f(x_i) = \int_{S^{d-1}} f(x)\,d\sigma(x)
+\end{equation}
+for every even polynomial $f \in \R[x_1,\dots,x_d]$ of total degree at most $2s$.
+The classical Fisher--Delsarte--Goethals--Seidel--Hoggar bound~\cite{DGS1975,DGS1977,Hoggar1982} states that
+\begin{equation}
+  N \ge D_s(d) := \binom{d+s-1}{s},
+\end{equation}
+with equality characterizing \emph{tight} projective $s$-designs~\cite{BannaiDamerell1979,BannaiDamerell1980,BannaiIto1984,BannaiBannai2009} (and forcing equal weights $w_i = 1/D_s(d)$, as recalled in Section~2). Equivalently, weighted projective $s$-designs correspond to isometric embeddings $\ell_2^d \hookrightarrow \ell_{2s}^N$ and antipodally symmetric positive spherical cubature formulas of degree $2s+1$ (placing weight $w_i/2$ at $\pm x_i$)~\cite{Reznick1992,LyubichVaserstein1993,Lyubich2009}; minimal sharp configurations also play a central role in universal optimality~\cite{CohnKumar2007}, while optimal asymptotic existence of spherical designs of size $\Theta_d(s^{d-1})$ was established by Bondarenko, Radchenko, and Viazovska~\cite{BRV2013}.
+
+On the lower-bound side, $1$-dimensional Delsarte linear programming (LP) and polynomial test-function methods~\cite{Levenshtein1992,FazekasLevenshtein1995,BoyvalenkovNikova1997,Yudin1997,Boumova1999,Andreev2000,Musin2008,Lyubich2009,Gorbachev2000,Gorbachev2024,Gorbachev2026} (including positive-weight cubature lower bounds in~\cite{Lyubich2009,Gorbachev2024}) yield strong bounds across wide parameter ranges, while $O(d)$-equivariant moment and $3$-point semidefinite programming (SDP) hierarchies~\cite{BachocVallentin2008,CohnWoo2012,deLaatVallentin2015,deLaat2020} and recent Mimura-duality $3$-point SDP improvements for unweighted even spherical designs~\cite{GlazyrinNozaki2026} go beyond $1$-dimensional LP in individual settings. Here we derive a single closed-form rational lower bound for arbitrary positive weights across all $(d,s)$ with $Q(d,s)>0$ by evaluating two specific $O(d)$-equivariant moment-matrix projections symbolically. Throughout, we write $\RP^{d-1}(d,2s)$ as shorthand for the weighted projective $s$-design problem on $\RP^{d-1}$ ($N$ antipodal pairs on $S^{d-1}$), and $t := 2s$ for the spherical strength.
+
+\begin{theorem}[Unified Closed-Form Rational Lower Bound]\label{thm:main}
+Let $d \ge 4$ and $s \ge 2$ be integers, and define the quartic polynomial in $d$
+\begin{equation}\label{eq:Qds}
+\begin{aligned}
+  Q(d,s) &:= -d^4 + (2s^2 - 2s - 5)d^3 + (9s^3 + 10s^2 - 12s - 4)d^2 \\
+         &\quad + 4s(s+2)(3s^2 - 2)d + 4s^2(s+2)(s^2 - 1).
+\end{aligned}
+\end{equation}
+If $Q(d,s) > 0$, then every positively weighted projective $s$-design on $\RP^{d-1}$ has cardinality $N$ satisfying
+\begin{equation}\label{eq:Nuni}
+  N \ge \Nuni(d,2s) := \binom{d+s-1}{s}\left(1 + \frac{d^2(s^2 - 1 - d)(d + 2s + 4)}{Q(d,s)}\right).
+\end{equation}
+In particular, for every $s \ge 3$ and every integer $d$ in the range $4 \le d \le s^2 - 1$, one has $Q(d,s) > 0$ unconditionally, and $\Nuni(d,2s)$ strictly exceeds the Fisher bound $D_s(d)$ for $4 \le d \le s^2 - 2$, meeting $D_s(d)$ at the boundary $d = s^2 - 1$.
+\end{theorem}
+
+\begin{remark}[Necessity of $Q(d,s)>0$, Boundary Consistency, and Asymptotic Comparison]\label{rem:regime}
+The condition $Q(d,s) > 0$ is essential: for $Q(d,s) \le 0$ (such as $s=2, d \ge 11$, where $Q(11,2) = -2096 < 0$), the right-hand side of~\eqref{eq:Nuni} does not apply and Theorem~\ref{thm:main} yields no additional lower bound beyond the classical Fisher bound $N \ge D_s(d)$. Whenever $d > s^2 - 1$ and $Q(d,s) > 0$ (e.g., $s=2, 4 \le d \le 10$), the numerator factor $(s^2 - 1 - d)$ is strictly negative, so~\eqref{eq:Nuni} is weaker than $D_s(d)$ (and negative for $s=2, 8 \le d \le 10$).
+At the boundary $d = s^2 - 1$ ($s \ge 3$),~\eqref{eq:Nuni} meets $D_s(d)$ identically; by the classification of admissible strengths due to Bannai and Damerell~\cite{BannaiDamerell1980} together with the uniqueness up to isomorphism of Bannai and Sloane~\cite{BannaiSloane1981}, the parabola $d = s^2 - 1$ ($s \ge 3$) contains exactly two tight projective $s$-designs—the $E_8$ root system at $(d,2s)=(8,6)$ ($N=120$) and the minimal vectors of the Leech lattice $\Lambda_{24}$ at $(d,2s)=(24,10)$ ($N=98280$)—with which Theorem~\ref{thm:main} is fully consistent.
+Asymptotically,~\eqref{eq:Nuni} is complementary to $1$-dimensional test-function bounds: for fixed $d$ as $s \to \infty$, one has $\Nuni(d,2s)/D_s(d) = 1 + \frac{d^2}{2s^2} + O_d(s^{-3})$, whereas Yudin~\cite{Yudin1997} and Lyubich~\cite{Lyubich2009} improve $D_s(d)$ by an exponential-in-$d$ constant factor matching the $\Theta_d(s^{d-1})$ scaling of~\cite{BRV2013}. Conversely, in the intermediate asymptotic regime $s/d \to 0,\; d/s^2 \to 0$ the ratio $\Nuni/D_s$ approaches $3/2$ (whereas along $d = s \to \infty$ it approaches $10/9$), and at low-to-moderate strengths $t = 2s \in \{6,8\}$ ($4 \le d \le 7$) Theorem~\ref{thm:main} strictly surpasses the full all-degree $1$-dimensional Delsarte LP bound.
+\end{remark}
+
+\begin{remark}[Solver-Free, Arbitrary-Weight Certificate]\label{rem:certificate}
+Theorem~\ref{thm:main} requires no SDP or LP solver, no floating-point verification, and no equal-weight assumption. All ten rational bounds listed in Table~\ref{tab:specializations}—together with the $t = 2s = 6$ ($E_8$ at $d=8$), $t = 2s = 8$ ($d=15$, recovering $D_4(15)=3060$), and $t = 2s = 10$ (Leech lattice at $d=24$) single-strength rational families—arise as immediate specializations of~\eqref{eq:Nuni}.
+\end{remark}
+
+Table~\ref{tab:specializations} summarizes ten concrete specializations of Theorem~\ref{thm:main} across strengths $t = 2s \in \{6,8,10\}$, compared against the Fisher bound $D_s(d)$ and the full all-degree $1$-dimensional Delsarte LP lower bound on $\RP^{d-1}$ (independently certified by exact rational primal/dual certificates in \texttt{verify/verify\_lp\_benchmarks.py}, while the tight $E_8$ row $120$ is certified by the Fisher bound together with the known $120$-line $E_8$ design; cf.~\cite{BoyvalenkovNikova1997,Yudin1997,Gorbachev2000,Gorbachev2024}). In particular, for projective $4$-designs ($t=8$) in dimensions $d=4,5,6,7$, the certified $1$-dimensional LP ceilings $37, 75, 137, 231$ match the integer bounds in Boyvalenkov and Nikova~\cite[\S3.3, Table~3]{BoyvalenkovNikova1997}, which Theorem~\ref{thm:main} strictly improves to $38, 77, 139, 232$. At $(d,t)=(4,10)$, unweighted $600$-cell minimality on $S^3$ is due to Andreev~\cite{Andreev2000}, and weighted/antipodal $60$-line minimality is also recorded in~\cite[Table~7]{delaHarpePacheVenkov2005} and~\cite[Table~I]{Scott2008}; our unified closed-form bound $\Nuni(4,10)=60$ re-derives this sharp threshold for arbitrary positive weights as a single specialization.
+
+\begin{table}[!htbp]
+\centering
+\caption{Specializations of Theorem~\ref{thm:main} for $t=2s \in \{6,8,10\}$ (arbitrary positive weights).}\label{tab:specializations}
+\begin{tabularx}{\linewidth}{@{}ccrrrrX@{}}
+\toprule
+$t=2s$ & $d$ & $D_s(d)$ & $\Nuni(d,2s)$ (exact) & $\lceil \Nuni \rceil$ & 1D LP $\lceil \cdot \rceil$ & Remarks \\
+\midrule
+$6$ & $4$ & $20$ & $236/11 \approx 21.455$ & $22$ & $21$ & $+1$ over full 1D LP \\
+$6$ & $5$ & $35$ & $13720/367 \approx 37.384$ & $38$ & $37$ & $+1$ over full 1D LP \\
+$6$ & $6$ & $56$ & $34776/589 \approx 59.042$ & $60$ & $58$ & $+2$ over full 1D LP \\
+$6$ & $7$ & $84$ & $2278920/26297 \approx 86.661$ & $87$ & $86$ & $+1$ over full 1D LP \\
+$6$ & $8$ & $120$ & $120$ & $120$ & $120$ & Tight ($E_8$ root system) \\
+\midrule
+$8$ & $4$ & $35$ & $5215/138 \approx 37.790$ & $38$ & $37$ & $+1$ over full 1D LP \\
+$8$ & $5$ & $70$ & $50940/667 \approx 76.372$ & $77$ & $75$ & $+2$ over full 1D LP \\
+$8$ & $6$ & $126$ & $114660/829 \approx 138.311$ & $139$ & $137$ & $+2$ over full 1D LP \\
+$8$ & $7$ & $210$ & $357665/1548 \approx 231.050$ & $232$ & $231$ & $+1$ over full 1D LP \\
+\midrule
+$10$ & $4$ & $56$ & $60$ & $60$ & $60$ & Minimal ($600$-cell~\cite{Andreev2000}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Weighted Hadamard--Schur Setup and Two-Inequality Elimination}
+
+Throughout the paper, set
+\[
+  a := s+1, \qquad b := s+2, \qquad c := 2s+2, \qquad \lambda := \frac{d-2}{2}.
+\]
+Let $H_k = H_k(S^{d-1})$ be the space of degree-$k$ spherical harmonics on $S^{d-1}$ of dimension $h_k = h_k^{(d)} = \frac{2k+d-2}{d-2}\binom{k+d-3}{k}$, and let $P_k(t) = C_k^{(\lambda)}(t)/C_k^{(\lambda)}(1)$ be the normalized Gegenbauer polynomial ($P_k(1)=1$, $\int_{S^{d-1}} P_j(x\cdot e_d)P_k(x\cdot e_d)\,d\sigma = \delta_{jk}/h_k$).
+Define the normalized triple-product constants
+\begin{equation}\label{eq:gamma-def}
+  \gamma(p,q;r) := h_p h_q \langle P_p P_q, P_r \rangle_{L^2(S^{d-1})}.
+\end{equation}
+Fix an orthonormal basis $\{\phi_{k,1},\dots,\phi_{k,h_k}\}$ of $H_k$ and write $\phi_k(x) := (\phi_{k,1}(x),\dots,\phi_{k,h_k}(x))^{\mathsf{T}} \in \R^{h_k}$ for the evaluation vector at $x \in S^{d-1}$ (so $\|\phi_k(x)\|_2^2 = h_k$), identifying each $v \in H_r$ with its coordinate vector in $\R^{h_r}$ via $v(x) = \langle v, \phi_r(x)\rangle$.
+For a weighted projective $s$-design $\{(x_i,w_i)\}_{i=1}^{N}$, define the even moment vectors $a_{2k} := \sum_{i=1}^{N} w_i \phi_{2k}(x_i)$ (which vanish for $1 \le k \le s$) and, for $p+q$ even, the sign-independent moment blocks $M_{p,q} := \sum_{i=1}^{N} w_i \phi_p(x_i)\phi_q(x_i)^{\mathsf{T}}$ and $M_k := M_{k,k}$ (for the antipodal lift with weights $w_i/2$ at $\pm x_i$, odd-parity blocks with $p+q$ odd vanish identically; we work exclusively with even-parity blocks $p+q \in 2\mathbb{Z}$, which do not depend on the representative signs $\pm x_i$).
+For any $p, q \ge 0$ and even $r \equiv p+q \pmod 2$, define the linear operator $T_{p,q}^{(r)}(v) : H_q \to H_p$ associated to $v \in H_r$ by the triple integral
+\begin{equation}\label{eq:triple-op}
+  \bigl(T_{p,q}^{(r)}(v)\bigr)_{\alpha\beta} := \int_{S^{d-1}} \phi_{p,\alpha}(x)\,\phi_{q,\beta}(x)\,\langle v, \phi_r(x)\rangle\,d\sigma(x).
+\end{equation}
+By the addition theorem $\phi_k(x)^{\mathsf{T}}\phi_k(y) = h_k P_k(x\cdot y)$ and Schur's lemma, every such operator obeys the exact quadratic trace identity
+\begin{equation}\label{eq:quad-trace}
+  \Tr\!\Bigl(T_{p,q}^{(r)}(v)\,T_{p,q}^{(r)}(v)^{\mathsf{T}}\Bigr) = \gamma(p,q;r)\,\|v\|_2^2.
+\end{equation}
+Because the design has strength $2s$, the lower-degree even-parity moment blocks satisfy $M_{j,k} = \delta_{jk} I_{h_j}$ whenever $j + k \le 2s$ and $j+k$ is even. Expanding the harmonic products $\phi_p(x)\phi_q(x)^{\mathsf{T}}$ in the basis $\{\phi_r(x)\}$ gives
+\[
+  M_a = I_{h_a} + A, \qquad M_b = I_{h_b} + C_c + C_{c+2}, \qquad B := M_{b,s} = T_{b,s}^{(c)}(a_c),
+\]
+where $A := T_{a,a}^{(c)}(a_c)$, $C_c := T_{b,b}^{(c)}(a_c)$, and $C_{c+2} := T_{b,b}^{(c+2)}(a_{c+2})$ (since $2a = c$, $2b = c+2$, and $b+s = c$). For all cross-blocks $M_{b,j}$ with $j \le s$ and $j \equiv b \pmod 2$, every term with $j \le s - 2$ satisfies $b + j \le 2s$ (with $b+j$ even) and vanishes by the $2s$-design property, leaving only the single $h_b \times h_s$ block $B = M_{b,s}$. Consequently, the Schur complement of the lower-degree Gram block in $M_b$ reduces exactly to
+\[
+  M_b^{\mathrm{schur}} := M_b - M_{b,s} M_{b,s}^{\mathsf{T}} = I_{h_b} + C_c + C_{c+2} - B B^{\mathsf{T}} \succeq 0.
+\]
+By~\eqref{eq:quad-trace}, $\Tr(A^2) = \gamma(a,a;c)\|a_c\|_2^2$, $\Tr(C_c^2) = \gamma(b,b;c)\|a_c\|_2^2$, and $\Tr(BB^{\mathsf{T}}) = \gamma(b,s;c)\|a_c\|_2^2$.
+
+\begin{lemma}[Hadamard--Schur Constant]\label{lem:pillar0}
+Define $K_{\mathrm{low}}(t) := \sum_{j \le s,\, j \equiv s \pmod 2} h_j P_j(t)$, so that $K_{\mathrm{low}}(1) = D_s(d)$. Then the degree-$0$ component of $K_{\mathrm{low}}^2 P_2$,
+\[
+  c_0(d,2s) := \langle K_{\mathrm{low}}^2 P_2, 1 \rangle_{L^2(S^{d-1})}
+  = \langle K_{\mathrm{low}}^2, P_2 \rangle_{L^2(S^{d-1})},
+\]
+equals $\frac{2s}{d+2s}D_s(d)$, and consequently
+\begin{equation}\label{eq:CHS}
+  C_{\mathrm{HS}}(d,2s) := 2 D_s(d) - c_0(d,2s) = \frac{2(d+s)}{d+2s}\,D_s(d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recall the three-term recurrence $t P_j(t) = \alpha_j P_{j+1}(t) + \beta_j P_{j-1}(t)$ with $\alpha_j = \frac{j+d-2}{2j+d-2}$ and $\beta_j = \frac{j}{2j+d-2}$ (setting $\beta_0 = 0$), and $P_2(t) = \frac{dt^2 - 1}{d-1}$. Applying the recurrence twice gives
+\[
+  t^2 P_j = \alpha_j\alpha_{j+1} P_{j+2} + (\alpha_j\beta_{j+1} + \beta_j\alpha_{j-1}) P_j + \beta_j\beta_{j-1} P_{j-2},
+\]
+so by orthogonality $\langle P_j, P_k \rangle = \delta_{jk}/h_j$ we obtain
+\[
+  h_j^2 \langle P_j^2, P_2 \rangle = \frac{h_j}{d-1}\bigl(d(\alpha_j\beta_{j+1} + \beta_j\alpha_{j-1}) - 1\bigr),
+  \qquad
+  h_{j-2} h_j \langle P_{j-2} P_j, P_2 \rangle = \frac{d\,h_{j-2}}{d-1}\,\alpha_{j-2}\alpha_{j-1}.
+\]
+Because $K_{\mathrm{low}}(t)$ sums over $j \le s$ with $j \equiv s \pmod 2$, the two-step increment from $s-2$ to $s$ is
+\[
+  c_0(d,2s) - c_0(d,2s-4) = h_s^2 \langle P_s^2, P_2 \rangle + 2 h_{s-2} h_s \langle P_{s-2} P_s, P_2 \rangle.
+\]
+Using $h_s = \frac{2s+d-2}{d-2}\binom{s+d-3}{s}$ and $D_s(d) - D_{s-2}(d) = h_s$, direct rational simplification yields
+\[
+  h_s^2 \langle P_s^2, P_2 \rangle + 2 h_{s-2} h_s \langle P_{s-2} P_s, P_2 \rangle
+  = \frac{2s}{d+2s}D_s(d) - \frac{2(s-2)}{d+2s-4}D_{s-2}(d).
+\]
+For the base cases, $s = 0$ gives $K_{\mathrm{low}} = 1$ and $c_0(d,0) = \langle 1, P_2 \rangle = 0$; $s = 1$ gives $K_{\mathrm{low}}(t) = d t$ and $c_0(d,2) = d^2\langle t^2, \frac{dt^2-1}{d-1}\rangle = \frac{d^2}{d-1}\bigl(\frac{3}{d+2} - \frac{1}{d}\bigr) = \frac{2d}{d+2} = \frac{2\cdot 1}{d+2}D_1(d)$. Induction on $s$ with step $2$ proves $c_0(d,2s) = \frac{2s}{d+2s}D_s(d)$ and hence~\eqref{eq:CHS}.
+\end{proof}
+
+Let $G_{ij} := \sqrt{w_i w_j}\, K_{\mathrm{low}}(x_i \cdot x_j)$ be the $N \times N$ orthogonal projection onto the span of the weighted harmonics $\{\sqrt{w_i}\,\phi_j(x_i) : j \le s,\, j \equiv s \pmod 2\}$; then $G^2 = G \preceq I_N$ and $\operatorname{rank}(G) = D_s(d)$ (note that equality $N = D_s(d)$ forces $G = I_N$ and hence equal weights $w_i D_s(d) = 1$). Set $H_{ij} := w_i^{-1}\delta_{ij} - K_{\mathrm{low}}(x_i \cdot x_j) = w_i^{-1/2}(I_N - G)_{ij}w_j^{-1/2} \succeq 0$. Since the kernel matrix $P := \bigl(P_2(x_i \cdot x_j)\bigr)_{i,j=1}^N \succeq 0$ is a Gram matrix, the Schur product theorem gives $H \circ H \circ P \succeq 0$, and hence $w^{\mathsf{T}}(H \circ H \circ P)w \ge 0$ for any positive weights $w_i > 0$. Expanding the diagonal ($w_i^2 w_i^{-2} = 1$, $P_2(1)=1$, $K_{\mathrm{low}}(1)=D_s(d)$) and using the $2s$-design property on $K_{\mathrm{low}}^2 P_2$ (whose degree is $2s + 2 = c$, so all harmonics of degree $1 \le r \le 2s$ vanish while only degree $0$ and degree $c$ remain) yields the weighted Hadamard--Schur inequality
+\begin{equation}\label{eq:HS}
+  N \ge C_{\mathrm{HS}}(d,2s) - c_c \|a_c\|_2^2,
+\end{equation}
+where $c_c = \langle K_{\mathrm{low}}^2 P_2, P_c \rangle_{L^2(S^{d-1})} > 0$.
+To bound $\|a_c\|_2^2$ from above without introducing $a_{c+2}$, we project two positive semidefinite tensor-product matrices onto single $O(d)$-irreducible components:
+\begin{enumerate}
+  \item \textbf{Inequality 1 ($(2,1) \subset H_a \otimes H_b$):} Define the partial-trace map $\Psi(X) := \Tr_{H_a}\bigl(\Pi_{(2,1)}(X \otimes I_{h_b})\bigr)$ over $H_a$, where $\Pi_{(2,1)}$ is the $O(d)$-equivariant orthogonal projection onto $(2,1) \subset H_a \otimes H_b$. Then $\Psi(I_{h_a}+A) = r_0 I_{h_b} + r_1 C_c$ (with $r_0 > 0$ and $r_1/r_0 < 0$ proved in Theorem~\ref{thm:pillar3}). Since $C_{c+2}$ lies in $H_{c+2}$ while $\Psi(I_{h_a}+A)$ has components only in $H_0 \oplus H_c$, Schur orthogonality annihilates $a_{c+2}$ identically in $\Tr\bigl(\Pi_{(2,1)}(M_a \otimes M_b^{\mathrm{schur}})\bigr) \ge 0$. Moreover, $\dim \operatorname{Hom}_{O(d)}(H_c, \Sym^2(H_b)) = 1$ and $\dim \Sym^3(H_c)^{O(d)} = 1$ (see Theorem~\ref{thm:pillar2}) imply $\Tr\bigl(\Pi_{(2,1)}(A \otimes B B^{\mathsf{T}})\bigr) = r_1 \Tr(C_c B B^{\mathsf{T}}) = r_1 \alpha_3(d,2s)\Tr(A^3)$ for all $a_c \in H_c$, yielding
+  \[ h_b - \gamma(b,s;c)\|a_c\|_2^2 + \frac{r_1}{r_0}\Bigl(\gamma(b,b;c)\|a_c\|_2^2 - \alpha_3(d,2s)\Tr(A^3)\Bigr) \ge 0. \]
+  Because $r_1/r_0 < 0$ and $\alpha_3(d,2s) > 0$, the coefficient of $\Tr(A^3)$ is positive, so an upper bound on $\Tr(A^3)$ substitutes in the valid direction.
+  \item \textbf{Inequality 2 ($(s+4,1) \subset H_a \otimes H_c$):} Projecting $M_a \otimes (a_c a_c^{\mathsf{T}}) \succeq 0$ onto the multiplicity-$1$ irrep $(s+4,1)$ gives $\Tr\bigl(\Pi_{(s+4,1)}((I_{h_a}+A) \otimes a_c a_c^{\mathsf{T}})\bigr) \ge 0$. As established in Theorem~\ref{thm:pillar4}, the coefficient of $\Tr(A^3)$ is strictly negative while the coefficient of $\|a_c\|_2^2$ is strictly positive for all $d \ge 4$ and $s \ge 2$, which flips the inequality into the universal $(s+4,1)$ \emph{cubic trace upper bound}
+  \begin{equation}\label{eq:ccap-ineq}
+    \Tr(A^3) \le c_{\mathrm{cap}}^{(s+4,1)}(d,2s)\, \|a_c\|_2^2.
+  \end{equation}
+\end{enumerate}
+Eliminating $\Tr(A^3)$ between Inequalities~1 and~2 gives an upper bound $\|a_c\|_2^2 \le \frac{h_b}{\gamma(a,a;c)\,\Delta(d,s)}$ whenever the net denominator
+\begin{equation}\label{eq:Delta}
+  \Delta(d,s) := \frac{\gamma(b,s;c)}{\gamma(a,a;c)} - \frac{r_1}{r_0}\,\frac{\gamma(b,b;c)}{\gamma(a,a;c)} + \frac{r_1}{r_0}\,\alpha_3(d,2s)\,\frac{c_{\mathrm{cap}}^{(s+4,1)}(d,2s)}{\gamma(a,a;c)}
+\end{equation}
+is strictly positive, and substituting into~\eqref{eq:HS} produces
+\begin{equation}\label{eq:assembly}
+  N \ge D_s(d)\left(\frac{C_{\mathrm{HS}}(d,2s)}{D_s(d)} - \frac{(c_c/\gamma(a,a;c))(h_b/D_s(d))}{\Delta(d,s)}\right).
+\end{equation}
+
+\section{Linearization Ratios and the Cubic Trace Identity \texorpdfstring{$\alpha_3(d,2s)$}{alpha3(d,2s)}}
+
+\begin{proposition}[Linearization Ratios]\label{prop:pillar1}
+For all $d \ge 4$ and $s \ge 2$,
+\begin{align}
+  \frac{\gamma(b,s;c)}{\gamma(a,a;c)} &= \frac{(s+1)(d+2s+2)}{(s+2)(d+2s)}, &
+  \frac{\gamma(b,b;c)}{\gamma(a,a;c)} &= \frac{(d-2)(d+2s+2)^2}{(d+2s)(d+4s+4)}, \\
+  \frac{c_c}{\gamma(a,a;c)} &= \frac{d(s+1)^2}{(d-1)(d+2s)^2}, &
+  \frac{h_b}{D_s(d)} &= \frac{(d-1)(d+2s+2)}{(s+1)(s+2)}.
+\end{align}
+\end{proposition}
+
+\begin{proof}
+By Dougall's Gegenbauer linearization formula~\cite{Dougall1919}, whenever $|p-q| \le r \le p+q$ and $p+q+r \in 2\mathbb{Z}$, writing $S := (p+q+r)/2$,
+\[
+  \gamma(p,q;r) = \frac{h_p h_q}{h_r}\,\frac{C_r^{(\lambda)}(1)}{C_p^{(\lambda)}(1) C_q^{(\lambda)}(1)}\,
+  \frac{r+\lambda}{S+\lambda}\,\frac{r!\,(\lambda)_{S-p}(\lambda)_{S-q}(\lambda)_{S-r}(2\lambda)_S}{(S-p)!(S-q)!(S-r)!\,(\lambda)_S(2\lambda)_r}.
+\]
+Direct Gamma-function cancellation gives the first two ratios. For $c_c$, only the highest-degree term $h_s^2 P_s^2 P_2$ contributes to the $P_c$-component ($c = 2s+2$), and $P_s^2$ projects onto $P_{2s}$ with coefficient $\gamma(s,s;2s) h_{2s}/h_s^2$, while $P_{2s} P_2 = \frac{d}{d-1}\alpha_{2s}\alpha_{2s+1} P_c + (\text{deg} \le 2s)$; thus $c_c = \gamma(s,s;2s)\frac{h_{2s}}{h_c}\frac{d}{d-1}\alpha_{2s}\alpha_{2s+1}$, whose ratio to $\gamma(a,a;c)$ simplifies to the third identity. The fourth identity follows directly from the binomial definitions of $h_b$ and $D_s(d)$.
+\end{proof}
+
+\begin{theorem}[Cubic Trace Polynomial Identity]\label{thm:pillar2}
+For all $d \ge 4$, $s \ge 2$, and every $a_c \in H_c(S^{d-1})$, the cubic $O(d)$-invariants satisfy the exact polynomial identity
+\begin{equation}\label{eq:alpha3}
+  \Tr\!\bigl(C_c(a_c)\,B(a_c) B(a_c)^{\mathsf{T}}\bigr) = \alpha_3(d,2s)\,\Tr\!\bigl(A(a_c)^3\bigr),
+  \qquad
+  \alpha_3(d,2s) := \frac{(s+1)(d+2s+2)^2}{(d+2s)(d+4s+4)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Weyl's first fundamental theorem for $O(d)$~\cite{GoodmanWallach2009}, any $O(d)$-invariant cubic polynomial on the space $H_c$ of symmetric traceless $c$-tensors is formed by contracting all $3c$ indices in pairs; tracelessness forbids self-contractions, forcing exactly $c/2 = s+1$ contractions between each pair of tensors, so $\dim \Sym^3(H_c)^{O(d)} \le 1$ (and similarly $\dim \operatorname{Hom}_{O(d)}(H_c, \Sym^2(H_b)) = 1$ since $2b - c = 2$ forces $1$ contraction between the two $H_b$ factors and $c/2$ with $H_c$).
+It therefore suffices to evaluate both sides of~\eqref{eq:alpha3} at the unit zonal vector $a_c = e_0 \in H_c^{O(d-1)}$, for which $A(e_0)$ and $C_c(e_0)$ diagonalize along the $O(d-1)$ decompositions $H_a = \bigoplus_{m=0}^a H_m(S^{d-2})$ and $H_b = \bigoplus_{m=0}^b H_m(S^{d-2})$ with eigenvalues $\tilde{\lambda}_a[m]$ and $\tilde{\lambda}_b[m]$, while $B(e_0)$ maps each $H_m(S^{d-2}) \subset H_s$ into $H_m(S^{d-2}) \subset H_b$ by a scalar $b_{s,m}$ (with $b_{s,a} = 0$ since $H_s$ has no $m=a$ component).
+In zonal coordinates $x = (t, \sqrt{1-t^2}\,\xi)$ ($\xi \in S^{d-2}$), each $H_m(S^{d-2}) \subset H_k$ is spanned by $(1-t^2)^{m/2} C_{k-m}^{(m+\lambda)}(t)\,Y_m(\xi)$, so the $S^{d-2}$ factor cancels in every eigenvalue ratio and
+\[
+  \tilde{\lambda}_k[m] = \frac{\sqrt{h_c}\,\bigl\langle (1-t^2)^m C_{k-m}^{(m+\lambda)}(t)^2,\, P_c(t) \bigr\rangle_{w_\lambda}}{\|C_{k-m}^{(m+\lambda)}\|_{m+\lambda}^2},
+\]
+where $\langle f, g \rangle_{w_\lambda}$ denotes integration against $(1-t^2)^{\lambda-1/2}\,dt$ and $\|C_n^{(\nu)}\|_\nu^2 = \frac{\pi 2^{1-2\nu}\Gamma(n+2\nu)}{n!(n+\nu)\Gamma(\nu)^2}$.
+Write the top two terms of $C_n^{(\nu)}(t)$ as $C_n^{(\nu)}(t) = L(n,\nu)\bigl(t^n - R(n,\nu)\,t^{n-2} + \cdots\bigr)$ with $L(n,\nu) := \frac{2^n (\nu)_n}{n!}$ and $R(n,\nu) := \frac{n(n-1)}{4(\nu+n-1)}$ (below,~\eqref{eq:bs2-ratio} holds for $0 \le m \le s$ with the convention $b_{s,a}=0$ at $m=a$, while~\eqref{eq:la-ratio} and~\eqref{eq:lb-ratio} hold for $0 \le m \le a$).
+Since $(1-t^2)^m C_{a-m}^{(m+\lambda)}(t)^2$ has degree $2a = c$ and $(1-t^2)^m C_{b-m}^{(m+\lambda)}(t) C_{s-m}^{(m+\lambda)}(t)$ has degree $b+s = c$, their inner products with $P_c$ depend solely on their leading $t^c$-coefficients $(-1)^m L(a-m,m+\lambda)^2$ and $(-1)^m L(b-m,m+\lambda)L(s-m,m+\lambda)$, immediately yielding
+\begin{align}
+  \frac{\tilde{\lambda}_a[m]}{\tilde{\lambda}_a[0]} &= \frac{(-a)_m}{(d+a-2)_m}, \label{eq:la-ratio} \\
+  \frac{b_{s,m}^2}{\tilde{\lambda}_a[m]^2} &= \frac{(d+2s+2)(s+1-m)(d+s-2+m)}{(d+2s-2)(s+2-m)(d+s-1+m)}. \label{eq:bs2-ratio}
+\end{align}
+For $\tilde{\lambda}_b[m]$, the polynomial $(1-t^2)^m C_{b-m}^{(m+\lambda)}(t)^2$ has degree $2b = c+2$. Because $C_{c+2}^{(\lambda)}(t)/L(c+2,\lambda) = t^{c+2} - R(c+2,\lambda)t^c + (\text{deg} \le c-2)$ is orthogonal to $P_c$, any even polynomial $A_0 t^{c+2} + B_0 t^c + (\text{deg} \le c-2)$ satisfies $\langle A_0 t^{c+2} + B_0 t^c, P_c \rangle_{w_\lambda} = (B_0 + A_0 R(c+2,\lambda))\langle t^c, P_c \rangle_{w_\lambda}$. Reading off $A_0 = (-1)^m L(b-m,m+\lambda)^2$ and $B_0/A_0 = -m - 2R(b-m,m+\lambda)$ gives
+\begin{equation}\label{eq:lb-ratio}
+\begin{aligned}
+  \frac{\tilde{\lambda}_b[m]}{\tilde{\lambda}_a[m]}
+  &= \frac{L(b-m,m+\lambda)^2\,\|C_{a-m}^{(m+\lambda)}\|_{m+\lambda}^2}{L(a-m,m+\lambda)^2\,\|C_{b-m}^{(m+\lambda)}\|_{m+\lambda}^2}
+     \Bigl(R(c+2,\lambda) - m - 2R(b-m,m+\lambda)\Bigr) \\
+  &= \frac{(d+2s+2)\,q(d,s;m)}{(d+4s+4)(s+2-m)(d+s-1+m)},
+\end{aligned}
+\end{equation}
+where $q(d,s;m) = (d-2)(s+2)^2 - (d+4s+4)\,m(d+m-3)$ is manifestly invariant under $m \leftrightarrow 3-d-m$. At $m=0$,
+\begin{equation}\label{eq:la0-lb0}
+  \frac{\tilde{\lambda}_a[0]}{\tilde{\lambda}_b[0]} = \frac{(d+s-1)(d+4s+4)}{(d-2)(s+2)(d+2s+2)}.
+\end{equation}
+From~\eqref{eq:la-ratio} and $h_m^{(d-1)} = \frac{2m+d-3}{d-3}\frac{(d-3)_m}{m!}$, we have $\Tr(A(e_0)^3) = \tilde{\lambda}_a[0]^3\,\mathrm{Sum}_A$ with
+\[
+  \mathrm{Sum}_A := \sum_{m=0}^{a} h_m^{(d-1)}\left(\frac{(-a)_m}{(d+a-2)_m}\right)^3
+  = {}_5F_4\!\left(\begin{matrix} d-3, \frac{d-1}{2}, -a, -a, -a \\ \frac{d-3}{2}, d+a-2, d+a-2, d+a-2 \end{matrix};\, 1\right),
+\]
+which evaluates by Dougall's terminating very-well-poised ${}_5F_4(1)$ theorem~\cite{Dougall1907,Bailey1935} to
+\begin{equation}\label{eq:SumA-closed}
+  \mathrm{Sum}_A = \frac{\Gamma(d+s-1)^3\,\Gamma(d+3s+1)}{\Gamma(d-2)\,\Gamma(d+2s)^3} > 0,
+\end{equation}
+so in particular $\Tr(A(e_0)^3) \ne 0$ and $\dim \Sym^3(H_c)^{O(d)} = 1$.
+In $\Tr(C_c(e_0) B(e_0) B(e_0)^{\mathsf{T}}) = \sum_{m=0}^{s} h_m^{(d-1)} \tilde{\lambda}_b[m] b_{s,m}^2$, multiplying~\eqref{eq:bs2-ratio} and~\eqref{eq:lb-ratio} expresses the $m$-th summand relative to $\mathrm{Sum}_A$ as
+\[
+  \frac{(d+2s+2)^2}{(d+2s-2)(d+4s+4)}\,\frac{(X - (d+2s))\,q(d,s;m)}{X^2},
+\]
+where $X := (s+2-m)(d+s-1+m) = (s+2)(d+s-1) - m(d+m-3)$ (the $m=a$ term vanishes via $s+1-m$). Expanding the numerator as $c_2 X^2 + c_1 X + c_0$ splits $\Tr(C_c B B^{\mathsf{T}})/\tilde{\lambda}_a[0]^3$ into three very-well-poised ${}_5F_4(1)$ sums $F_0, F_1, F_2$ (since dividing by $X$ replaces one factor $(-s-1)_m/(d+s-1)_m$ by $\frac{1}{(s+2)(d+s-1)}\frac{(-s-2)_m}{(d+s)_m}$, preserving $1 + (d-3) - (-s-2) = d+s$). Evaluating by Dougall's theorem yields $F_1/F_0 = \frac{(u+a)(u+3a)}{(u+2a)^2}$ and $F_2/F_1 = \frac{(u+a)(u+3a+1)}{(u+2a)(u+2a+1)}$ (with $u := d-2$, each $1/X$ step contributing a factor $1/[(a+1)(u+a)]$), which collapses the rational combination to~\eqref{eq:alpha3}.
+\end{proof}
+
+\section{The \texorpdfstring{$(2,1)$}{(2,1)} Intertwiner and Schur-Complement Ratio \texorpdfstring{$r_1/r_0$}{r1/r0}}
+
+By the classical $O(d)$ harmonic tensor-product decomposition~\cite[Ch.~5 \& 10]{GoodmanWallach2009}—equivalently, the one-row specialization of the Newell--Littlewood rule, where contracting a single-row partition $\alpha=(k)$ leaves Pieri products of $(p-k)$ and $(q-k)$—for all $d \ge 4$ and $p,q \ge 0$ the tensor product $H_p \otimes H_q$ decomposes multiplicity-free into irreducible $O(d)$-modules $(\mu_1,\mu_2)$ of at most two rows:
+\[
+  H_p \otimes H_q \;\cong\; \bigoplus_{k=0}^{\min(p,q)} \bigoplus_{j=0}^{\min(p,q)-k} (p+q-2k-j,\, j)
+\]
+(for $d=4$, two-row $O(4)$-modules $(\mu_1,\mu_2)$ with $\mu_2 \ge 1$ remain irreducible under full $O(4)$ because reflections interchange their two $SO(4)$ self-dual/anti-self-dual summands). By the $O(d)\downarrow O(d-1)$ branching rule~\cite[\S8.1]{GoodmanWallach2009}—and directly for full $O(d)$ including reflection signs via Frobenius reciprocity on $L^2(O(d)/O(d-1)) \cong \widehat{\bigoplus}_{r\ge 0} H_r^{(d)}$, which gives $\sum_{i=0}^{m} n_i = \sum_{r\ge 0}[(\mu_1,\mu_2):H_m^{(d)}\otimes H_r^{(d)}] = \#\{k : \max(0,m-\mu_1) \le k \le m-\mu_2\}$ for the multiplicity $n_m$ of standard $H_m(S^{d-2})$—a two-row module $(\mu_1,\mu_2)$ contains $H_m(S^{d-2}) = (m,0)_{O(d-1)}$ (as opposed to $\det\otimes H_m$) with multiplicity $1$ if and only if $\mu_2 \le m \le \mu_1$, and $0$ otherwise.
+For any multiplicity-$1$ irrep $\mu \subset H_a \otimes H_b$, contracting its orthogonal projection $\Pi_\mu$ with the unit zonal vector $e_0^{(b)} \in H_b^{O(d-1)}$ defines the $O(d-1)$-equivariant positive operator $S_\mu := \Tr_{H_b}\!\bigl(\Pi_\mu(I_{H_a} \otimes e_0^{(b)}(e_0^{(b)})^{\mathsf{T}})\bigr)$ on $H_a$, which acts on each $H_m(S^{d-2})$ by a scalar eigenvalue $s_m(\mu) \ge 0$. Its normalized $O(d-1)$ \emph{branching weights} are $w_m(\mu) := h_m^{(d-1)} s_m(\mu) / \sum_j h_j^{(d-1)} s_j(\mu)$ (so $\sum_m w_m(\mu) = 1$).
+
+\begin{theorem}[$(2,1)$ Branching Weights and $r_1/r_0$]\label{thm:pillar3}
+Inside $H_a \otimes H_b$, the multiplicity-$1$ irreducible $O(d)$-module $(2,1)$ is supported on $m \in \{1,2\}$ with normalized $O(d-1)$ branching weights
+\begin{equation}\label{eq:w21}
+  w_1(2,1) = \frac{d+s}{d+2s}, \qquad w_2(2,1) = \frac{s}{d+2s}.
+\end{equation}
+Consequently, for all $d \ge 4$ and $s \ge 2$,
+\begin{equation}\label{eq:r1r0}
+  \frac{r_1}{r_0}(d,2s) = -\frac{(s+1)d(d+4s+4)}{(s+2)(d-2)(d+s)(d+2s+2)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equip tensor space $(\C^d)^{\otimes 3}$ with the standard Hermitian Frobenius inner product $\langle u_1\otimes u_2\otimes u_3, v_1\otimes v_2\otimes v_3\rangle = \prod_{j=1}^3 \langle u_j, v_j\rangle$. Every traceless Young $(2,1)$ tensor $T(u,v;w)$ (symmetric in $u,v$, satisfying $T(u,v;w) + T(v,w;u) + T(w,u;v) = 0$ and all contractions zero) admits exactly two $O(d)$-covariant polynomial contractions with $(x,y)$: $F_1(x,y) = T(y,y;x)$ and $F_2(x,y) = T(x,x;y)$.
+Because $b = a+1$, the unique $O(d)$-equivariant harmonic embedding $\Phi : (2,1) \hookrightarrow H_a(x) \otimes H_b(y)$ takes the homogeneous form
+\[
+  \Phi(T)(x,y) = F_1(x,y)\bigl(A_1 (x\cdot y)^{a-1} + \cdots\bigr) + F_2(x,y)|y|^2\bigl(A_2 (x\cdot y)^{a-2} + \cdots\bigr),
+\]
+where omitted terms carry higher powers of $|x|^2$ or $|y|^2$. Computing $\Delta_y \Phi(T)$ and using $\Delta_y F_1 = 0$, $\nabla_y F_1 \cdot x = 2T(x,y;x) = -T(x,x;y) = -F_2(x,y)$ (from the cyclic identity), and $\Delta_y(|y|^2 F_2(x,y)(x\cdot y)^{a-2}) = 2(d + 2(a-1)) F_2(x,y)(x\cdot y)^{a-2} + O(|y|^2)$, the coefficient of $F_2(x,y)(x\cdot y)^{a-2}$ in $\Delta_y \Phi = 0$ is
+\[
+  -2(a-1) A_1 + 2(d + 2a - 2) A_2 = 0 \implies \frac{A_2}{A_1} = \frac{a-1}{d+2a-2} = \frac{s}{d+2s}.
+\]
+Now restrict to $y = e_d$, which evaluates $\Phi(T)(x, e_d) \in H_a(x)$ up to a $T$-independent constant. Under $O(d-1)$, the $(2,1)$ module contains $H_1(S^{d-2})$ and $H_2(S^{d-2})$ with explicit highest-weight tensors (letting $\zeta := e_1 + i e_2$, $\|\zeta\|^2 = 2$, $z_x := x_1 + i x_2$):
+\begin{itemize}
+  \item $T^{(2,0)} := 2\,\zeta\otimes\zeta\otimes e_d - \zeta\otimes e_d\otimes\zeta - e_d\otimes\zeta\otimes\zeta$, whose three summands are mutually orthogonal with squared Frobenius norm $\|T^{(2,0)}\|^2 = 4\cdot 4 + 4 + 4 = 24$, and contractions $F_1(x,e_d) = 0$, $F_2(x,e_d) = 2 z_x^2$;
+  \item $T^{(1,0)}$, obtained by subtracting the $O(d)$-trace from $2\,e_d\otimes e_d\otimes\zeta - e_d\otimes\zeta\otimes e_d - \zeta\otimes e_d\otimes e_d$ (specifically, scaling by $\frac{1}{2}$ gives $F_1(x,e_d) = \frac{d-2}{d-1} z_x$, $F_2(x,e_d) = -\frac{d-2}{d-1} z_x x_d$, and $\|T^{(1,0)}\|^2 = \frac{3(d-2)}{d-1}$).
+\end{itemize}
+Setting $A_1 = 1$, the leading $z_x^m x_d^{a-m}$ coefficients of $\Phi(T^{(m,0)})(x,e_d)$ are $2 A_2$ for $m=2$ and $\frac{d-2}{d-1}(A_1 - A_2)$ for $m=1$. Hence the tensor-norm ratio is
+\[
+  \frac{(2)^2 / 24}{\bigl(\frac{d-2}{d-1}\bigr)^2 / \frac{3(d-2)}{d-1}} = \frac{1/6}{(d-2)/(3(d-1))} = \frac{d-1}{2(d-2)}.
+\]
+Comparing the squared $L^2(S^{d-1})$ norms of $z_x^m C_{a-m}^{(m+\lambda)}(x_d) / L(a-m, m+\lambda)$ (with $\mathbb{E}_{S^{d-2}}[|z_x|^{2m}] = \Gamma(\frac{d-1}{2})\, m! / \Gamma(m + \frac{d-1}{2})$) and multiplying by $h_2^{(d-1)}/h_1^{(d-1)} = \frac{(d+1)(d-2)}{2(d-1)}$ yields
+\[
+  \frac{w_2(2,1)}{w_1(2,1)}
+  = \frac{h_2^{(d-1)}}{h_1^{(d-1)}}\,\frac{d-1}{2(d-2)}\,\frac{A_2^2}{(A_1-A_2)^2}\,
+    \frac{\|z_x^2 C_{a-2}^{(2+\lambda)}\|^2 / L(a-2,2+\lambda)^2}{\|z_x C_{a-1}^{(1+\lambda)}\|^2 / L(a-1,1+\lambda)^2}
+  = \frac{s}{d+s},
+\]
+which gives~\eqref{eq:w21} since $w_1 + w_2 = 1$.
+Finally, evaluating $\Psi(I_{h_a} + A(e_0)) = r_0 I_{h_b} + r_1 C_c(e_0)$ on $e_0^{(b)} \in H_b^{O(d-1)}$ gives
+\begin{align*}
+  \frac{r_1\,\tilde{\lambda}_b[0]}{r_0}
+  &= \sum_{m \in \{1,2\}} w_m(2,1)\,\tilde{\lambda}_a[m]
+   = \tilde{\lambda}_a[0]\left(w_1(2,1)\frac{-a}{d+a-2} + w_2(2,1)\frac{a(a-1)}{(d+a-2)(d+a-1)}\right) \\
+  &= -\tilde{\lambda}_a[0]\,\frac{d(s+1)}{(d+s)(d+s-1)}.
+\end{align*}
+Multiplying by $\tilde{\lambda}_a[0]/\tilde{\lambda}_b[0]$ from~\eqref{eq:la0-lb0} establishes~\eqref{eq:r1r0}.
+\end{proof}
+
+\section{The Universal \texorpdfstring{$(s+4,1)$}{(s+4,1)} Cubic Trace Upper Bound \texorpdfstring{$c_{\mathrm{cap}}^{(s+4,1)}(d,2s)$}{ccap(d,2s)}}
+
+The central technical result of this paper is the exact symbolic evaluation of the $(s+4,1) = (a+3,1)$ cubic trace upper bound for all $d \ge 4$ and $s \ge 2$.
+Set $L := a + 3 = s + 4$ and denote complex coordinates $w := u_1 + i u_2$, $v_w := v_1 + i v_2$, $z := u_d$, $r^2 := |u|^2$.
+
+\begin{lemma}[Explicit $O(d-1)$ Highest-Weight Tensor in $(L,1)$]\label{lem:Tm}
+For any integers $d \ge 4$, $L \ge 1$, and $1 \le m \le L$, let $C(z,r^2) := r^{L-m} C_{L-m}^{(m+\lambda)}(z/r)$ be the homogeneous harmonic factor of $H_{L,m}(u) = w^m C(z,r^2) \in H_L(S^{d-1})$. Define
+\begin{equation}\label{eq:Tm}
+\begin{aligned}
+  F_2 &:= -\frac{1}{m+d-3}\,\left(\frac{\partial C}{\partial z}\right)_{r^2}, \qquad F_1 := C - z F_2, \\
+  T_m(u,v) &:= w^{m-1}\Bigl[(w v_d - z v_w) F_1 + (w(u\cdot v) - r^2 v_w) F_2\Bigr],
+\end{aligned}
+\end{equation}
+where $\bigl(\frac{\partial C}{\partial z}\bigr)_{r^2} := r^{L-m-1}\,(C_{L-m}^{(m+\lambda)})'(z/r)$ denotes the partial derivative of $C(z,r^2)$ with respect to $z$ holding $r^2$ fixed (not the Cartesian derivative $\partial/\partial u_d$). Then $T_m$ belongs to the irreducible $O(d)$-module $(L,1)$—i.e., $u\cdot\nabla_v T_m = 0$, $\nabla_u\cdot\nabla_v T_m = 0$, and $\Delta_u T_m = 0$—and spans the unique $O(d-1)$ highest-weight line of standard reflection type $H_m(S^{d-2})$ (selected by $T_d \ne 0$, as opposed to $\det \otimes H_m$, which is particularly relevant at $d=4$) inside $(L,1)$.
+\end{lemma}
+
+\begin{proof}
+Setting $v = u$ annihilates both brackets identically, so $u\cdot\nabla_v T_m = 0$. Writing $C(z,r^2) = r^{L-m} f(t)$ ($t = z/r$) and reducing $f''(t), f'''(t)$ via the Gegenbauer differential equation $(1-t^2)f'' - (2\nu+1)t f' + n(n+2\nu)f = 0$ ($\nu = m+\lambda$, $n = L-m$) makes both $\nabla_u\cdot\nabla_v T_m$ and $\Delta_u T_m$ vanish identically.
+\end{proof}
+
+\begin{lemma}[Exact Norm Ratio via Integration by Parts]\label{lem:Tm-norm}
+With $T_m(u,v) = \sum_{j=1}^d T_j(u) v_j$ and $\|T_m\|^2 := \int_{S^{d-1}} \sum_{j=1}^d |T_j(u)|^2\,d\sigma(u)$, one has for all $d \ge 4$, $L \ge 1$, and $1 \le m \le L$:
+\begin{equation}\label{eq:Tm-norm}
+  \frac{\|T_m\|^2}{\|H_{L,m}\|^2} = \frac{(L+1)(L+d-3)}{m(m+d-3)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the unit sphere $r = 1$, write $u = (\sqrt{1-z^2}\,\xi,\, z)$ with $\xi \in S^{d-2}$ and $w = \sqrt{1-z^2}\,\zeta$ where $\zeta := \xi_1 + i\xi_2$. From~\eqref{eq:Tm}, the vector components of $T_m(u,\cdot)$ are $T_d = w^m(F_1 + z F_2) = w^m C$, while for $j \le d-1$ one has $T_j = w^m F_2 u_j - w^{m-1}(z F_1 + F_2)(\delta_{j1} + i\delta_{j2})$. Using $z F_1 + F_2 = z C + (1-z^2) F_2$ and $|\zeta|^2 = \xi_1^2 + \xi_2^2$, summing $|T_j|^2$ over $j = 1,\dots,d$ gives
+\[
+  \sum_{j=1}^d |T_j(u)|^2 = (1-z^2)^m |\zeta|^{2m}\bigl(C^2 - (1-z^2)F_2^2 - 2z C F_2\bigr) + 2(1-z^2)^{m-1}|\zeta|^{2m-2}\bigl(z C + (1-z^2)F_2\bigr)^2.
+\]
+On $S^{d-2}$, the ratio of angular moments is $\frac{\int_{S^{d-2}} |\zeta|^{2m-2}\,d\sigma_{d-2}}{\int_{S^{d-2}} |\zeta|^{2m}\,d\sigma_{d-2}} = \frac{2m+d-3}{2m}$ (since $\int_{S^{d-2}} |\zeta|^{2k}\,d\sigma_{d-2} = \frac{\Gamma((d-1)/2)\, k!}{\Gamma(k + (d-1)/2)}$).
+Factoring out $\int_{S^{d-2}} |\zeta|^{2m}\,d\sigma_{d-2}$ and setting $\omega(z) := (1-z^2)^{m+\lambda-1/2}$, $I_H := \int_{-1}^1 \omega(z) C^2\,dz$, $J_1 := \int_{-1}^1 (1-z^2)\omega(z)(C')^2\,dz$, $J_2 := \int_{-1}^1 z\omega(z) C C'\,dz$, and $J_{\mathrm{inv}} := \int_{-1}^1 (1-z^2)^{-1}\omega(z) C^2\,dz$, we obtain $\|T_m\|^2/\|H_{L,m}\|^2 = (I_A + I_B)/I_H$ with $\eta := -1/(m+d-3)$,
+\[
+  I_A = I_H - \eta^2 J_1 - 2\eta J_2, \qquad
+  I_B = \frac{2m+d-3}{m}\bigl((J_{\mathrm{inv}} - I_H) + 2\eta J_2 + \eta^2 J_1\bigr).
+\]
+By the Gegenbauer ODE and integration by parts, $J_1 = n(n+2\nu)I_H$ and $J_2 = (\nu - \frac{1}{2})J_{\mathrm{inv}} - \nu I_H$ ($\nu = m+\lambda$, $n = L-m$, so $2\nu - 1 = 2m + d - 3$). Substituting $\eta = -1/(m+d-3)$ cancels the coefficient of $J_{\mathrm{inv}}$ identically (since $\frac{2m+d-3}{m}(1 + \eta(2m+d-3)) - \eta(2m+d-3) = 0$) and leaves $(I_A + I_B)/I_H = \frac{(L+1)(L+d-3)}{m(m+d-3)}$.
+\end{proof}
+
+\begin{lemma}[Null-Cone Pfaff--Saalsch\"utz Formula for $s_m(d,s)$]\label{lem:pm}
+For all $d \ge 4$, $s \ge 2$ ($a = s+1$), the irrep $(a+3,1)$ occurs with multiplicity $1$ in $H_a \otimes H_{2a}$. Contracting its projection $\Pi_{(a+3,1)}$ with the unit zonal vector $e_0 \in H_{2a}^{O(d-1)}$ yields $O(d-1)$ zonal overlap weights $s_m(d,s) := s_m(a+3,1)$ ($1 \le m \le a$) on $H_m(S^{d-2}) \subset H_a$ satisfying
+\begin{equation}\label{eq:pm-closed}
+  s_m(d,s) = C(d,s)\,\frac{m(m+d-3)\,\Bigl[d^2 + (a^2 + 5a - 4)d - 8a - (4a + d)\,m(m + d - 3)\Bigr]^2}{(a - m)!\,(a + 3 - m)!\,\Gamma(a + m + d - 2)\,\Gamma(a + m + d + 1)},
+\end{equation}
+where $C(d,s) > 0$ is independent of $m$.
+\end{lemma}
+
+\begin{proof}
+Index-contraction counting between $f \in H_a$, $g \in H_{2a}$, and $T \in (a+3,1)$ requires $k_{fg} + k_{fT} = a$, $k_{fg} + k_{gT} = 2a$, and $k_{fT} + k_{gT} = a+4$, forcing $(k_{fg}, k_{fT}, k_{gT}) = (a-2, 2, a+2)$. Placing both $x$-indices in the first row of $T$ yields $T(y^{a+1}, x^2; y)$; since $T$ has first-row length $L = a+3$, expanding the Young condition $T(z^L; z) = 0$ at $z = y + t x$ and reading off the $t^2$ coefficient gives $\binom{L}{2}T(y^{L-2},x^2;y) + L\,T(y^{L-1},x;x) = 0$, i.e., $(a+2)T(y^{a+1},x^2;y) + 2T(y^{a+2},x;x) = 0$, so $T(y^{a+1},x^2;y)$ is a scalar multiple of $T(y^{a+2},x;x)$. Hence $\dim \operatorname{Hom}_{O(d)}(H_a \otimes H_{2a}, (a+3,1)) \le 1$, realized by projecting $P_0(x,y;T) := (x\cdot y)^{a-2} (x\cdot\nabla_y) T(y,x)$ onto $H_a \otimes H_{2a}$.
+
+Let $f_m(x) := w_x^m C_{a-m}^{(m+\lambda)}(x_d)$, let $Z_{2a}(y) := C_{2a}^{(\lambda)}(y_d)$ (so the unit zonal vector is $e_0 = Z_{2a}/\|Z_{2a}\| = \sqrt{h_{2a}}\,P_{2a}(y_d)$), and set $\Phi(T_m) := \Pi_{H_a \otimes H_{2a}} P_0(\cdot,\cdot;T_m)$. Let $S(d,a,m)$ denote the coefficient of $w_x^m x_d^{a-m}$ in $(\Pi_{H_{2a},y} P_0(x,\cdot;T_m))(e_d)$ modulo the complex bilinear square $|x|^2 := x \cdot x$ (where $\Pi_{H_{2a},y}$ denotes harmonic projection in the $y$-variable). By multiplicity~$1$ of $H_m(S^{d-2})$ and comparing leading coefficients of $w_x^m x_d^{a-m}$ modulo $x\cdot x$, we have $\Phi(T_m)(x, e_d) = \frac{S(d,a,m)}{L(a-m, m+\lambda)}\,f_m(x)$. Applying the reproducing property of $e_0$ (resp.\ $Z_{2a}$) in the $y$-variable yields the exact $L^2(S^{d-1}\times S^{d-1})$ inner product $\langle f_m \otimes e_0, \Phi(T_m) \rangle = \frac{1}{\sqrt{h_{2a}}}\,S(d,a,m)\,\frac{\|f_m\|^2}{L(a-m, m+\lambda)}$ (whose factor $\|f_m\|^2/L(a-m, m+\lambda)$ depends on $m$), and writing $\Phi^\ast \Phi = \kappa I$ ($\kappa > 0$) gives $s_m(d,s) = \frac{|\langle f_m \otimes e_0, \Phi(T_m)\rangle|^2}{\kappa \|f_m\|^2 \|T_m\|^2} = \frac{|S(d,a,m)|^2 \|f_m\|^2}{h_{2a}\kappa\, L(a-m,m+\lambda)^2 \|T_m\|^2}$, proportional to $|S(d,a,m)|^2 \|f_m\|^2 / \bigl(L(a-m,m+\lambda)^2 \|T_m\|^2\bigr)$ up to an $m$-independent constant.
+Evaluating on the complex null cone $x \cdot x = 0$ eliminates all $|x|^2$-terms in the harmonic projection formula
+\[
+  (\Pi_{H_{2a},y} P_0(x, \cdot))(e_d) = \sum_{k=0}^{a-2} \frac{(-1)^k}{4^k k!\,(2a+\lambda-k)_k} \Bigl(\Delta_y^k P_0(x,y;T_m)\Bigr)\Big|_{y = e_d}.
+\]
+Because $|x|^2 = 0$ and $\Delta_y T_m(y,x) = 0$, the product rule for $\Delta_y$ yields the exact $k$-fold identity
+\[
+  \Delta_y^k\Bigl[(x\cdot y)^{a-2}(x\cdot\nabla_y)T_m(y,x)\Bigr]
+  = 2^k \frac{(a-2)!}{(a-2-k)!}\,(x\cdot y)^{a-2-k}\,(x\cdot\nabla_y)^{k+1} T_m(y,x).
+\]
+Restricting $T_m(y,x)$ to $y = e_d + t x$ with $|x|^2 = 0$ gives $w_y = t w_x$, $z_y = 1 + t x_d$, $r_y^2 = 1 + 2 t x_d$, and $y\cdot x = x_d$, so the two brackets in~\eqref{eq:Tm} collapse to
+\[
+  T_m(e_d + t x, x) = -t^{m-1} w_x^m \bigl(F_1 + z_y F_2\bigr) = -t^{m-1} w_x^m C_{a+3-m}^{(m+\lambda)}(1 + t x_d,\, 1 + 2 t x_d),
+\]
+where $C_n^{(\nu)}(z, r^2) := r^n C_n^{(\nu)}(z/r)$ is the homogeneous two-variable Gegenbauer polynomial. From $(1 - 2 z u + r^2 u^2)^{-\nu} = \sum_{n \ge 0} C_n^{(\nu)}(z, r^2) u^n$ at $(z, r^2) = (1+\tau, 1+2\tau)$—where $1 - 2(1+\tau)u + (1+2\tau)u^2 = (1-u)^2 - 2\tau u(1-u)$—we read off $[\tau^j] C_n^{(\nu)}(1+\tau, 1+2\tau) = \frac{2^j (\nu)_j (2\nu+j)_{n-j}}{j!\,(n-j)!}$.
+
+Taking $\frac{1}{(k+1)!}\partial_t^{k+1}|_{t=0}$ extracts the $j = k + 2 - m$ coefficient (shifted to $j = 0,\dots,a-m$ via $k = j + m - 2$; for $m=1$ the $j=0$ term has $k=-1$ and is dropped automatically by the prefactor $m-1 = 0$), reducing the coefficient $S(d,a,m)$ of $w_x^m x_d^{a-m}$ in $(\Pi_{H_{2a},y} P_0)(e_d)$ to
+\[
+  S(d,a,m) = P_{\mathrm{pre}}(d,a,m)\,\Bigl((m-1)\,F_{2\mathrm{bal}} + F_j\Bigr),
+\]
+where $P_{\mathrm{pre}}(d,a,m) = (-1)^{m+1} 2^{2-m} \frac{\Gamma(a-1)\Gamma(a+m+d+1)\Gamma(2a+\lambda-m+2)}{\Gamma(a-m+1)\Gamma(a+4-m)\Gamma(2m+d-2)\Gamma(2a+\lambda)}$, and with $n_4 := a-m$, $A_4 := -(a+3-m)$, $B_4 := m+\lambda$, $C_4 := 2m+d-2$, $E_4 := m - 2a - d/2$,
+\[
+  F_{2\mathrm{bal}} := {}_3F_2\!\left(\begin{matrix} -n_4, A_4, B_4 \\ C_4, E_4 \end{matrix};\, 1\right), \qquad
+  F_j := \sum_{j=1}^{n_4} j\,\frac{(-n_4)_j (A_4)_j (B_4)_j}{(C_4)_j (E_4)_j j!}.
+\]
+At the endpoint $m = a$ ($n_4 = 0$), one has directly $F_{2\mathrm{bal}} = 1$ and $F_j = 0$. For $1 \le m \le a-1$ ($n_4 \ge 1$), $C_4 + E_4 - (-n_4 + A_4 + B_4) = 2$, so $F_{2\mathrm{bal}}$ is $2$-balanced; applying the contiguous shift $1/(E_4)_j = 1/(E_4-1)_j - j/(E_4-1)_{j+1}$ expresses both $F_{2\mathrm{bal}}$ and $F_j$ in terms of $1$-balanced Pfaff--Saalsch\"utz ${}_3F_2(1)$ sums~\cite{Bailey1935}:
+\begin{align*}
+  F_{2\mathrm{bal}} &= {}_3F_2\!\left(\begin{matrix} -n_4, A_4, B_4 \\ C_4, E_4-1 \end{matrix};\, 1\right)
+    - \frac{(-n_4)A_4 B_4}{C_4 E_4(E_4-1)}\,{}_3F_2\!\left(\begin{matrix} 1-n_4, A_4+1, B_4+1 \\ C_4+1, E_4+1 \end{matrix};\, 1\right), \\
+  F_j &= \frac{(-n_4)A_4 B_4}{C_4 E_4}\,{}_3F_2\!\left(\begin{matrix} 1-n_4, A_4+1, B_4+1 \\ C_4+1, E_4+1 \end{matrix};\, 1\right).
+\end{align*}
+Evaluating both $1$-balanced sums via Pfaff--Saalsch\"utz's formula yields the exact product identity (holding directly at $n_4 = 0$ as well, with $v := m+\lambda$ and $T := \frac{(2v+n_4+3)_{n_4}(v)_{n_4}}{(2v)_{n_4}(v+n_4+3)_{n_4}}$)
+\[
+  (m-1)F_{2\mathrm{bal}} + F_j
+  = -T\,\frac{(4a+d-2m+2)\,L_{\mathrm{poly}}(d,a,m)}{(2a+d)(2a+d-4)(2a+d+2)},
+\]
+where $L_{\mathrm{poly}}(d,a,m) := d^2 + (a^2+5a-4)d - 8a - (4a+d)m(m+d-3)$ (note that $L_{\mathrm{poly}}$ may vanish at isolated interior points, such as $(d,a,m)=(8,5,2)$, so keeping the product form avoids division by zero).
+At $m=1$, $L_{\mathrm{poly}}(d,a,1) = d s(s+3) > 0$, proving non-vanishing and hence multiplicity $1$. Since the $O(d-1)$ projection eigenvalue satisfies $s_m(d,s) \propto |S(d,a,m)|^2 \|f_m\|^2 / \bigl(L(a-m, m+\lambda)^2 \|T_m\|^2\bigr)$ up to an $m$-independent constant, substituting Lemma~\ref{lem:Tm-norm} yields~\eqref{eq:pm-closed}.
+\end{proof}
+
+\begin{theorem}[Exact Universal $(s+4,1)$ Cubic Trace Upper Bound]\label{thm:pillar4}
+For all $d \ge 4$ and $s \ge 2$,
+\begin{equation}\label{eq:ccap}
+  \frac{c_{\mathrm{cap}}^{(s+4,1)}(d,2s)}{\gamma(a,a;c)} = \frac{d(d-2)(d+2s+1)(d+4s+4)}{s(s+1)(s+2)(d+2s-2)(d+2s+2)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\ell := \tilde{\lambda}_a[0]$, $\mathrm{Sum}_A := \sum_{m=0}^{a} h_m^{(d-1)} (\tilde{\lambda}_a[m]/\ell)^3$, and $\mathrm{Sum}_{A2} := \sum_{m=0}^{a} h_m^{(d-1)} (\tilde{\lambda}_a[m]/\ell)^2 > 0$. For an arbitrary vector $v \in H_c$, define the $O(d)$-invariant polynomial
+\[
+  F(v) := \Tr\!\Bigl(\Pi_{(a+3,1)}\bigl((I_{h_a} + A(v)) \otimes v v^{\mathsf{T}}\bigr)\Bigr).
+\]
+Its homogeneous degree-$2$ and degree-$3$ parts are $O(d)$-invariant polynomials on $H_c$. By Schur's lemma and $\dim \Sym^3(H_c)^{O(d)} = 1$ (Theorem~\ref{thm:pillar2}, where $\Tr(A(e_0)^3) = \ell^3 \mathrm{Sum}_A \ne 0$), $F(v)$ must take the unique form
+\[
+  F(v) = U_0 \|v\|_2^2 + \frac{U_1}{\ell^2 \mathrm{Sum}_A}\,\Tr(A(v)^3).
+\]
+To identify the coefficients $U_0$ and $U_1$, we evaluate this polynomial identity along the zonal ray $v = t e_0$ ($t \in \mathbb{R}$, without assuming $I_{h_a} + A(e_0) \succeq 0$): using Lemma~\ref{lem:pm} and~\eqref{eq:la-ratio}, $F(t e_0) = t^2 U_0 + t^3 \ell U_1$, where
+\[
+  U_0 := \sum_{m=1}^{a} h_m^{(d-1)} s_m(d,s) > 0, \qquad
+  U_1 := \sum_{m=1}^{a} h_m^{(d-1)} \frac{(-a)_m}{(d+a-2)_m}\, s_m(d,s).
+\]
+Now, for any vector $v = a_c$ arising from a weighted projective $s$-design (or more generally any $a_c \in H_c$ satisfying $I_{h_a} + A(a_c) \succeq 0$), both $I_{h_a} + A(a_c)$ and $a_c a_c^{\mathsf{T}}$ are positive semidefinite, so $F(a_c) \ge 0$. Since~\eqref{eq:quad-trace} gives $\Tr(A(e_0)^2) = \ell^2 \mathrm{Sum}_{A2} = \gamma(a,a;c)$, multiplying $F(a_c) \ge 0$ by $\ell^2 = \gamma(a,a;c)/\mathrm{Sum}_{A2} > 0$ produces
+\begin{equation}\label{eq:pillar4-ineq}
+  U_0\,\frac{\gamma(a,a;c)}{\mathrm{Sum}_{A2}}\,\|a_c\|_2^2 + \frac{U_1}{\mathrm{Sum}_A}\,\Tr(A^3) \ge 0.
+\end{equation}
+Write $u := d-2$, $e := u+2a = d+2s$, and define the three-factor weight (retaining multiplicities when parameters coincide) and terminating Dougall sum
+\[
+  W_m(B,C,E) := h_m^{(d-1)}\,\frac{(B)_m (C)_m (E)_m}{(u-B)_m (u-C)_m (u-E)_m}, \qquad
+  \mathcal{H}(B,C,E) := \sum_{m=0}^{\min(-B,-C)} W_m(B,C,E).
+\]
+Setting $X := m(m+d-3)$ and rewriting $L_{\mathrm{poly}}(d,a,m) = \widetilde{L}(X) := d^2 + (a^2+5a-4)d - 8a - (4a+d)X$, removing the same strictly positive $m$-independent prefactor from~\eqref{eq:pm-closed} expresses $U_0$ and $U_1$ as $U(E) := \sum_{m=0}^{a} W_m(-a,-a-3,E)\,X \widetilde{L}(X)^2$ at $E = \lambda$ and $E = -a$, respectively. Expanding $X \widetilde{L}(X)^2 = \sum_{k=1}^{3} c_k Q_k(m)$ in the shift basis $Q_k(m) := (-1)^k (-m)_k (m+d-3)_k$ ($Q_1 = X$, $Q_2 = X(X-u)$, $Q_3 = Q_2(X-2(d-1))$) and shifting $m \mapsto m+k$ in Dougall's terminating very-well-poised ${}_5F_4(1)$ theorem yields, for every $k \in \{1,2,3\}$ (valid down to $a=3$),
+\[
+  \frac{\sum_m Q_k(m)\,W_m(B,C,E)}{\mathcal{H}(B,C,E)} = \frac{(B)_k (C)_k (E)_k}{(u - B - C - E - k)_k}.
+\]
+Similarly, $\mathrm{Sum}_{A2} = \mathcal{H}(-a,-a,\lambda)$ evaluates by Dougall's theorem to
+\begin{equation}\label{eq:SumA2-closed}
+  \mathrm{Sum}_{A2} = \frac{\Gamma(d+s-1)^2\,\Gamma\!\left(\frac{d-2}{2}\right)\Gamma\!\left(\frac{d+4s+2}{2}\right)}{\Gamma(d-2)\,\Gamma(d+2s)\,\Gamma\!\left(\frac{d+2s}{2}\right)^2} > 0,
+\end{equation}
+while $\mathrm{Sum}_A = \mathcal{H}(-a,-a,-a) > 0$ by~\eqref{eq:SumA-closed}. Writing $H_3 := \mathcal{H}(-a,-a-3,E)$ and $H_0 := \mathcal{H}(-a,-a,E)$, the parameter-shift ratio gives
+\[
+  \frac{H_3}{H_0} = \frac{(u+a)_3 (e-E)_3}{(e)_3 (u+a-E)_3}, \qquad
+  R(E) := \frac{U(E)}{H_0} = \frac{H_3}{H_0}\sum_{k=1}^{3} c_k\,\frac{(-a)_k(-a-3)_k(E)_k}{(e+3-E-k)_k},
+\]
+which cancels all Gamma factors and simplifies directly over a common denominator to
+\[
+  R(\lambda) = F_\ast\,\frac{d(d-2)(4a+d)}{e+2} > 0, \qquad
+  R(-a) = -F_\ast\,\frac{a(a-1)(a+1)(e-2)}{e+1} < 0,
+\]
+where $F_\ast := a(a-1)(a+2)(a+3)(a+d)(a+d-2)(a+d-1)(e-2)/\bigl(e^2(e+1)\bigr) > 0$ for all $d \ge 4$, $a = s+1 \ge 3$. Since $\mathrm{Sum}_{A2} > 0$ and $\mathrm{Sum}_A > 0$, this establishes $U_0 > 0$ and $U_1 < 0$ directly before dividing. Rearranging~\eqref{eq:pillar4-ineq} therefore flips the inequality into~\eqref{eq:ccap-ineq} with $c_{\mathrm{cap}}^{(s+4,1)}/\gamma(a,a;c) = -R(\lambda)/R(-a)$ given by~\eqref{eq:ccap}.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1} and Positivity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Substituting Proposition~\ref{prop:pillar1}, Theorem~\ref{thm:pillar2}, Theorem~\ref{thm:pillar3}, and Theorem~\ref{thm:pillar4} into~\eqref{eq:Delta} yields
+\begin{equation}
+  \Delta(d,s) = \frac{(s+1)\,Q(d,s)}{s(s+2)^2(d+s)(d+2s)(d+2s-2)}.
+\end{equation}
+For $d \ge 4$ and $s \ge 2$, the denominator of $\Delta(d,s)$ is strictly positive, so $Q(d,s) > 0 \iff \Delta(d,s) > 0$.
+Substituting $\Delta(d,s)$ together with Lemma~\ref{lem:pillar0} and Proposition~\ref{prop:pillar1} into~\eqref{eq:assembly} simplifies directly to~\eqref{eq:Nuni}.
+Finally, on $4 \le d \le s^2 - 1$: for $s \ge 4$, writing
+\begin{align*}
+  Q(d,s) &= (2s^2 - 2s - 5 - d)d^3 + (9s^3 + 10s^2 - 12s - 4)d^2 \\
+         &\quad + 4s(s+2)(3s^2 - 2)d + 4s^2(s+2)(s^2 - 1)
+\end{align*}
+shows every grouped term is strictly positive since $2s^2 - 2s - 5 - d \ge s^2 - 2s - 4 = (s-4)^2 + 6(s-4) + 4 \ge 4 > 0$; for $s=3$, direct evaluation of $Q(d,3) = 1440 + 1500d + 293d^2 + 7d^3 - d^4$ gives $12320, 16515, 21204, 26297, 31680 > 0$ on $4 \le d \le 8$. At the boundary $d = s^2 - 1$, one has $Q(s^2-1,s) = s(s-1)(s+1)^2(s+2)(s+3)(s^2+s-1) > 0$.
+\end{proof}
+
+\section{Universal Casimir Spectral Upper Bound and Degree-\texorpdfstring{$2$}{2} Exhaustion on \texorpdfstring{$\RP^5(6,6)$}{RP5(6,6)}}
+
+We next record two complementary structural theorems—both proved purely algebraically—that explain the geometry of the moment spectrahedron $\{a_{2a} \in H_{2a}(S^{d-1}) : I + A(a_{2a}) \succeq 0\}$ and delimit scalar degree-$2$ Matrix-SOS cubic caps at $\RP^5(6,6)$.
+
+\begin{theorem}[Universal One-Line Casimir Spectral Upper Bound]\label{thm:casimir-upper}
+Let $d \ge 4$ and $a \ge 2$ be integers. For every $a_{2a} \in H_{2a}(S^{d-1})$ such that $M_a = I_{h_a} + A(a_{2a}) \succeq 0$, the symmetric operator $A = A(a_{2a}) \in \operatorname{Sym}(H_a)$ satisfies the universal two-sided operator inequality
+\begin{equation}\label{eq:casimir-upper}
+  -I_{h_a} \preceq A(a_{2a}) \preceq \frac{a + d - 2}{a}\,I_{h_a}.
+\end{equation}
+Consequently, writing $\beta := \frac{a+d-2}{a}$, every such $a_{2a}$ obeys the unconditional spectral bounds
+\begin{equation}\label{eq:casimir-cor}
+  \|a_{2a}\|_2^2 \le \frac{\beta\,h_a}{\gamma(a,a;2a)}, \qquad
+  \Tr(A^3) \le \beta\,h_a + (\beta - 2)\gamma(a,a;2a)\|a_{2a}\|_2^2.
+\end{equation}
+In particular, on the diagonal $d = a + 2$ ($\beta = 2$, including $\RP^5(6,6)$ where $d=6, a=4$), one has $-I \preceq A \preceq 2I$, $\|a_{2a}\|_2^2 \le 2h_a/\gamma(a,a;2a)$ ($\le 42$ for $\RP^5(6,6)$), and $\Tr(A^3) \le 2h_a$ ($\le 210$ for $\RP^5(6,6)$).
+\end{theorem}
+
+\begin{proof}
+Let $\{J_{pq}\}_{1 \le p < q \le d}$ be the skew-symmetric Lie algebra generators of $\mathfrak{so}(d)$ acting on $H_a(S^{d-1})$, so $J_{pq}^{\mathsf{T}} = -J_{pq}$ and $-\sum_{p<q} J_{pq}^2 = C_2(H_a) I_{h_a}$ where $C_2(H_k) = k(k+d-2)$.
+On $\operatorname{End}(H_a)$, the adjoint Casimir operator acts as
+\[
+  C_2^{\mathrm{ad}}(X) = -\sum_{p<q} [J_{pq}, [J_{pq}, X]] = 2 C_2(H_a) X + 2 \sum_{p<q} J_{pq} X J_{pq}.
+\]
+Because $A = A(a_{2a})$ transforms in the irreducible $O(d)$-module $H_{2a}(S^{d-1})$, we have $C_2^{\mathrm{ad}}(A) = C_2(H_{2a}) A$, whence
+\[
+  \sum_{p<q} J_{pq} A J_{pq}^{\mathsf{T}}
+  = -\sum_{p<q} J_{pq} A J_{pq}
+  = \left(C_2(H_a) - \frac{1}{2} C_2(H_{2a})\right) A
+  = \bigl(a(a+d-2) - a(2a+d-2)\bigr) A
+  = -a^2 A.
+\]
+Since $I + A \succeq 0$, each summand $J_{pq}(I + A)J_{pq}^{\mathsf{T}}$ is positive semidefinite, and summing over $1 \le p < q \le d$ yields
+\[
+  0 \preceq \sum_{p<q} J_{pq}(I + A)J_{pq}^{\mathsf{T}} = a(a+d-2)\,I_{h_a} - a^2 A = a^2\left(\frac{a+d-2}{a}\,I_{h_a} - A\right),
+\]
+proving~\eqref{eq:casimir-upper}.
+For~\eqref{eq:casimir-cor}, since $\Tr(A) = 0$ and $\Tr(A^2) = \gamma(a,a;2a)\|a_{2a}\|_2^2$, taking the trace of $(I+A)(\beta I - A) = \beta I + (\beta-1)A - A^2 \succeq 0$ gives $\beta h_a - \Tr(A^2) \ge 0$, while taking the trace of $(I+A)^2(\beta I - A) = \beta I + (2\beta-1)A + (\beta-2)A^2 - A^3 \succeq 0$ gives $\beta h_a + (\beta-2)\Tr(A^2) - \Tr(A^3) \ge 0$.
+\end{proof}
+
+\begin{theorem}[Exact Exhaustion of Degree-$2$ Matrix-SOS Caps on $\RP^5(6,6)$]\label{thm:exhaustion}
+For $(d,2s) = (6,6)$ ($a = 4, c = 8$), the tensor product $H_4(S^5) \otimes H_8(S^5)$ decomposes multiplicity-free into $15$ irreducible $O(6)$-modules $(\mu_1, \mu_2)$ with $\mu_2 \in \{0,1,2,3,4\}$.
+For every $O(6)$-equivariant degree-$2$ Matrix-SOS map $S : H_8(S^5) \to \Sym_+(H_4(S^5))$—that is, every map $S(a_8) = \Tr_{H_8}\bigl(\Pi(I_{H_4} \otimes a_8 a_8^{\mathsf{T}})\bigr)$ with $\Pi \in \operatorname{End}_{O(6)}(H_4(S^5) \otimes H_8(S^5))_+$ (equivalently $S(a_8) = \sum_k L_k(a_8)^{\mathsf{T}} L_k(a_8)$ for linear maps $L_k : H_8(S^5) \to \operatorname{Hom}(H_4(S^5), \R^{m_k})$, after $O(6)$-Haar averaging)—any resulting scalar cubic upper bound $\Tr(S(a_8)(I + A(a_8))) \ge 0 \implies \Tr(A^3) \le c_{\mathrm{cap}}(S)\|a_8\|_2^2$ (i.e., with strictly negative $\Tr(A^3)$-coefficient) satisfies
+\begin{equation}\label{eq:exhaustion}
+  c_{\mathrm{cap}}(S) \ge \frac{143}{35} \approx 4.085714,
+\end{equation}
+with equality attained uniquely up to positive scalar multiplication by the $(7,1)$ irreducible ray of Theorem~\ref{thm:pillar4}.
+\end{theorem}
+
+\begin{proof}
+By the $O(6)$ harmonic tensor-product decomposition~\cite{GoodmanWallach2009}, $H_4(S^5) \otimes H_8(S^5)$ decomposes multiplicity-free into the $15$ irreducible $O(6)$-modules $\mu = (\mu_1,\mu_2)$ listed in Table~\ref{tab:15irreps}, with total dimension $\sum_\mu \dim(\mu_1,\mu_2,0) = 86625 = 105 \times 825 = h_4^{(6)} h_8^{(6)}$. By Schur's lemma, every $\Pi \in \operatorname{End}_{O(6)}(H_4(S^5) \otimes H_8(S^5))_+$ is a nonnegative combination $\Pi = \sum_{\mu} \lambda_\mu \Pi_\mu$ ($\lambda_\mu \ge 0$), so $S(a_8) = \sum_{\mu} \lambda_\mu S_\mu(a_8)$. Writing $\Tr(S_\mu(a_8)(I + A(a_8))) = u_0(\mu)\|a_8\|_2^2 + u_1(\mu)\Tr(A^3)$ with $u_0(\mu) > 0$, any nonzero combination yielding $u_1(S) = \sum_\mu \lambda_\mu u_1(\mu) < 0$ satisfies $c_{\mathrm{cap}}(S) = -u_0(S)/u_1(S) \ge \min_{\mu:\, u_1(\mu) < 0} (-u_0(\mu)/u_1(\mu))$, with equality only if $\lambda_\mu = 0$ for all non-minimizing $\mu$.
+
+At the unit zonal vector $a_8 = e_0$, $A(e_0)$ acts on $H_m(S^4)$ ($m=0,1,2,3,4$, dimensions $h_m^{(5)} = 1, 5, 14, 30, 55$) by eigenvalues $\sqrt{h_8^{(6)}}\,\rho_m = \sqrt{825}\,\rho_m$ with
+\[
+  \rho_0 = \frac{1}{21}, \qquad \rho_1 = -\frac{1}{42}, \qquad \rho_2 = \frac{1}{126}, \qquad \rho_3 = -\frac{1}{630}, \qquad \rho_4 = \frac{1}{6930},
+\]
+and $K_3 := 825 \sum_{m=0}^{4} h_m^{(5)} \rho_m^3 = \frac{325}{8316}$. For each irrep $\mu$, if $S_\mu(e_0)$ acts by scalars $s_m(\mu) \ge 0$ on $H_m(S^4)$, then $u_0(\mu)/u_1(\mu) = K_3 \bigl(\sum_m h_m^{(5)} s_m(\mu)\bigr) / \bigl(\sum_m h_m^{(5)} s_m(\mu) \rho_m\bigr)$.
+We partition all $15$ irreps by $\mu_2$:
+\begin{enumerate}
+  \item \textbf{Case $\mu_2 = 0$ ($5$ irreps):} For each $L \in \{4,6,8,10,12\}$, since the multiplication-and-projection map $D_L : H_4 \otimes H_8 \to H_L$ satisfies $D_L D_L^\ast = \gamma(4,8;L)\,I_{H_L}$ (so $\Pi_{(L,0)} = D_L^\ast D_L / \gamma(4,8;L)$) and $e_0 = \sqrt{h_8}\,P_8$ ($h_8 = 825$), the exact normalized zonal eigenvalue is (with weight $w_m(t) = (1-t^2)^{m+3/2}$ on $[-1,1]$)
+  \[
+    s_m(L,0) = \frac{h_8}{\gamma(4,8;L)}\,\frac{\langle P_8 C_{4-m}^{(m+2)}, C_{L-m}^{(m+2)}\rangle_{w_m}^2}{\|C_{4-m}^{(m+2)}\|_{w_m}^2 \|C_{L-m}^{(m+2)}\|_{w_m}^2},
+  \]
+  satisfying $\sum_{m=0}^{4} h_m^{(5)} s_m(L,0) = \dim(L,0)/825$ and yielding $u_0/u_1 = 5$, $11/5$, $143/35$, $1859/70$, and $9295/12$—all strictly positive ($u_1 > 0$), giving lower bounds on $\Tr(A^3)$ rather than upper caps.
+  \item \textbf{Case $\mu_2 = 1$ ($4$ irreps):} For each $L \in \{5,7,9,11\}$, the hook intertwiner $P_0(x,y;T_m) = (x\cdot y)^{k_{fg}}(x\cdot\nabla_y)^{p} T_m(y,x)$ (with $k_{fg}=(11-L)/2$, $p=3-k_{fg}$; the $\Delta_y^k$ null-cone expansion extracts index $j = p + k - m + 1$ with factorial weight $(p+k)!$, matching Lemma~\ref{lem:pm} up to the $m$-independent factor $p!$) evaluated on $x\cdot x=0$ via Lemmas~\ref{lem:Tm}--\ref{lem:Tm-norm} gives $c_{\mathrm{cap}}(5,1) = 5$, $c_{\mathrm{cap}}(7,1) = 143/35$, $c_{\mathrm{cap}}(9,1) = 143/10$, and $c_{\mathrm{cap}}(11,1) = 9295/42$, whose unique minimum is $143/35$.
+  \item \textbf{Case $\mu_2 \in \{2,3,4\}$ ($6$ irreps):} By the $O(6)\downarrow O(5)$ branching rule, $H_m(S^4)$ occurs in $(\mu_1,\mu_2,0)$ only for $m \ge \mu_2 \ge 2$, so $s_0(\mu) = s_1(\mu) = 0$. Among $m \in \{2,3,4\}$, the sole negative eigenvalue is $\rho_3 = -1/630$; hence every irrep with $\mu_2 \ge 2$ and $u_1(\mu) < 0$ automatically obeys
+  \[
+    c_{\mathrm{cap}}(\mu) = -\frac{u_0(\mu)}{u_1(\mu)} \ge \frac{K_3}{-\rho_3} = \frac{325/8316}{1/630} = \frac{1625}{66} \approx 24.6212 > \frac{143}{35}.
+  \]
+  (Direct quadratic-Casimir spectral projection on $H_4 \otimes H_8$ via $\Omega = \sum_{i<j} J_{ij}^x J_{ij}^y$—separating the sole quadratic-Casimir degeneracy $c = 120$ between $(9,1)$ and $(8,4)$ at $m=4$ using $s_4(8,4) = 15625/(825\cdot 55) = 125/363$—also yields the exact individual ratios for all $15$ irreps, listed in Table~\ref{tab:15irreps} and verified in Block~7.)
+\end{enumerate}
+Combining all three cases (summarized in Table~\ref{tab:15irreps}) establishes~\eqref{eq:exhaustion}.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Exact $15$-irrep exhaustion of $H_4(S^5) \otimes H_8(S^5)$ on $\RP^5(6,6)$ ($\sum \dim = 86625 = 105 \times 825$). All $15$ exact ratios are verified via quadratic-Casimir spectral projection in Block~7; Case~3 also obeys the analytical bound $c_{\mathrm{cap}}(\mu) \ge 1625/66$ whenever $u_1(\mu) < 0$.}\label{tab:15irreps}
+\begin{tabular}{@{}crcc|crcc@{}}
+\toprule
+$(\mu_1,\mu_2)$ & $\dim$ & $\operatorname{sgn}(u_1)$ & $|u_0/u_1|$ (type) & $(\mu_1,\mu_2)$ & $\dim$ & $\operatorname{sgn}(u_1)$ & $|u_0/u_1|$ (type) \\
+\midrule
+$(4,0)$  & $105$   & $+$ & $5$ (lower)        & $(8,4)$  & $15625$ & $+$ & $1625/6$ (lower) \\
+$(6,0)$  & $336$   & $+$ & $11/5$ (lower)     & $(6,2)$  & $2640$  & $+$ & $65/7$ (lower) \\
+$(8,0)$  & $825$   & $+$ & $143/35$ (lower)   & $(8,2)$  & $6825$  & $+$ & $143/10$ (lower) \\
+$(10,0)$ & $1716$  & $+$ & $1859/70$ (lower)  & $(10,2)$ & $14580$ & $+$ & $715/6$ (lower) \\
+$(12,0)$ & $3185$  & $+$ & $9295/12$ (lower)  & $(7,3)$  & $7020$  & $-$ & $65/2$ (cap) \\
+$(5,1)$  & $735$   & $-$ & $5$ (cap)          & $(9,3)$  & $16940$ & $-$ & $715/6$ (cap) \\
+$\mathbf{(7,1)}$ & $\mathbf{2079}$ & $\mathbf{-}$ & $\mathbf{143/35}$ \textbf{(min cap)} & $(9,1)$  & $4719$  & $-$ & $143/10$ (cap) \\
+         &         &     &                    & $(11,1)$ & $9295$  & $-$ & $9295/42$ (cap) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Structural Scope, Sharpness at $W(E_6)$, and Open Directions]\label{rem:barriers}
+Two structural observations delimit the scope of the two-inequality $X = P_2$ elimination:
+\begin{enumerate}
+  \item \textbf{Higher strengths ($t \ge 10$):} While $\Nuni(4,10) = 60$ matches the minimal $600$-cell (and $\Nuni(24,10)=98280$ matches the Leech lattice), determining whether single-kernel $X = P_2$ or multi-kernel closed-form eliminations can systematically surpass $1$-dimensional Delsarte LP at strengths $t \ge 10$ remains an open direction; higher-strength improvements beyond $1$-dimensional LP naturally motivate richer $O(d)$-equivariant moment blocks or $3$-point localization SDPs~\cite{BachocVallentin2008,CohnWoo2012,GlazyrinNozaki2026}.
+  \item \textbf{The $\RP^5(6,6)$ scalar-cap ceiling and the $W(E_6)$ boundary extremizer:} Theorem~\ref{thm:exhaustion} proves that within the fixed $P_2$--$(2,1)$ elimination, replacing Inequality~2 by any scalar degree-$2$ Matrix-SOS cubic cap on $I + A(a_8) \succeq 0$ cannot beat $c_{\mathrm{cap}}(S) = 143/35$—and hence cannot surpass $\Nuni(6,6) = 34776/589 \approx 59.042$ ($N \ge 60$)—whereas breaking $N > 60$ via that elimination requires $c_{\mathrm{cap}}(S) < 15/4 = 3.75$ (or $\|a_8\|_2^2 < 36$). Moreover, Theorem~\ref{thm:casimir-upper} ($-I \preceq A \preceq 2I$) is \emph{sharp} on both endpoints: the known $63$-line non-equiweighted projective $3$-design formed by the $36$ root lines of $E_6$ (total orbit weight $3/5$, i.e., $1/60$ each) and the $27$ Schl\"afli lines (total orbit weight $2/5$, i.e., $2/135$ each)~\cite[p.~13, ST~35]{MohammadpourWaldron2019} realizes a $W(E_6)$-invariant boundary direction in $H_8(S^5)$ with $\lambda_{\min}(A) = -1$, exact spectrum $\{-1^{(64)}, (5/4)^{(20)}, (3/2)^{(6)}, 2^{(15)}\}$, $\|a_8\|_2^2 = 135/4 = 33.75 < 36$, and $\Tr(A^3)/\|a_8\|_2^2 = 41/12 \approx 3.4167 < 15/4$. Improving the lower bound on $\RP^5(6,6)$ beyond $60$ therefore requires constraints outside single-block scalar degree-$2$ Matrix-SOS caps on $I + A(a_8) \succeq 0$ within this fixed $P_2$--$(2,1)$ elimination, such as $3$-point $O(6)$-equivariant localization semidefinite programs of Bachoc--Vallentin type~\cite{BachocVallentin2008,CohnWoo2012}, which we leave for a companion study.
+\end{enumerate}
+\end{remark}
+
+
+\section{Symbolic Verification and Scope}\label{sec:verification}
+
+All listed symbolic algebraic reductions, hypergeometric summations, specializations in Table~\ref{tab:specializations}, and Section~7 Casimir/exhaustion identities are cross-checked in exact rational arithmetic by the accompanying Python/SymPy script \texttt{verify/verify\_unified\_theorem.py} (executed under \texttt{python3 -W error} with zero floating-point arithmetic, zero external SDP/LP solvers, explicit non-strippable checks, and zero randomized steps). The proofs rely on standard representation-theoretic and hypergeometric theorems ($O(d)$ branching and invariant theory, Gegenbauer orthogonality, and Dougall/Pfaff--Saalsch\"utz terminating summations); the script verifies all resulting symbolic algebraic identities in general $(d,s)$ together with targeted finite-parameter cross-checks, rather than constituting a full machine-checked formalization in a proof assistant. Specifically, the seven verification blocks check:
+\begin{enumerate}
+  \item \textbf{Block 1:} $D_s(d) - D_{s-2}(d) = h_s(d)$ and $C_{\mathrm{HS}}(d, 2s)$ via exact three-term Gegenbauer telescoping;
+  \item \textbf{Block 2:} Dougall's Gegenbauer linearization ratios;
+  \item \textbf{Block 3:} symbolic derivation of $\tilde{\lambda}_a[m]/\tilde{\lambda}_a[0]$, $b_{s,m}^2/\tilde{\lambda}_a[m]^2$, $\tilde{\lambda}_b[m]/\tilde{\lambda}_a[m]$, and $\tilde{\lambda}_a[0]/\tilde{\lambda}_b[0]$ from the top two Gegenbauer coefficients (cross-checked against direct \texttt{sp.gegenbauer} integration), followed by $\alpha_3(d, 2s)$ via Dougall's terminating very-well-poised ${}_5F_4(1)$ summation (cross-checked against finite terminating series sums);
+  \item \textbf{Block 4:} explicit coordinate tensor construction of $T^{(2,0)}$ ($\|T^{(2,0)}\|^2 = 24$) and $T^{(1,0)}$ ($\|T^{(1,0)}\|^2 = 3(d-2)/(d-1)$) for $d \in \{4,5,6,7\}$, verifying the tensor-norm ratio $(d-1)/(2(d-2))$, $w_1(2,1), w_2(2,1)$, and $r_1/r_0(d,2s)$;
+  \item \textbf{Block 5:} the Young cyclic identity $(a+2)T(y^{a+1},x^2;y) + 2T(y^{a+2},x;x) = 0$ on explicit hook tensors, and $c_{\mathrm{cap}}^{(s+4,1)}(d, 2s)$ via the four-step null-cone Pfaff--Saalsch\"utz ${}_3F_2(1)$ proof (cross-checked with exact sign equality against direct finite $\Delta_y^k$ null-cone sums, including the $m=a$ endpoint), together with exact symbolic closed forms establishing $\mathrm{Sum}_A > 0$, $\mathrm{Sum}_{A2} > 0$, and $E_w = U_1/U_0 < 0$ for all $d \ge 4, s \ge 2$;
+  \item \textbf{Block 6:} final algebraic elimination yielding Theorem~\ref{thm:main}, full symbolic positivity $Q(d,s) > 0$ for all $s \ge 3$ and $4 \le d \le s^2 - 1$, all ten specializations in Table~\ref{tab:specializations}, the Leech lattice boundary $(24, 10) \mapsto 98280$, and the $t=6$ and $t=8$ families;
+  \item \textbf{Block 7:} the universal Casimir spectral upper bound (Theorem~\ref{thm:casimir-upper}), the $15$-irrep exhaustion on $\RP^5(6,6)$ (Theorem~\ref{thm:exhaustion}, verifying absolute normalization $\sum_m h_m^{(5)} s_m(\mu) = \dim(\mu)/825$, exact quadratic-Casimir spectral projection for all $15$ irreps including separating the $c=120$ degeneracy between $(9,1)$ and $(8,4)$, and the Case~3 analytical bound), and an exact $\mathbb{Q}$-arithmetic verification from explicit $E_6$ root and Schl\"afli coordinates that the $63$-line weighted configuration is a projective $3$-design with exact $A(a_8)$ spectrum $\{-1^{(64)}, (5/4)^{(20)}, (3/2)^{(6)}, 2^{(15)}\}$.
+\end{enumerate}
+
+Separately, to certify the $1$-dimensional Delsarte LP benchmark column in Table~\ref{tab:specializations} (specifically, the integer ceiling $B$ of the full all-degree $1$-dimensional LP optimum, without claiming exact real-valued equality), the companion verifier \texttt{verify/verify\_lp\_benchmarks.py} checks frozen exact rational primal and dual certificates in \texttt{verify/lp\_certificates\_1d.json} across all nine non-$E_8$ rows using pure rational Sturm sequences (for primal positivity on $[0,1]$) and exact rational all-degree dual probability measures $\mu$ with endpoint atom weight $1/B$ at $q = t^2 = 1$ and interior atoms $q_i \in [0,1)$ of weights $w_i > 0$ (for the eight $t \in \{6,8\}$ rows; the $600$-cell row $(t,d)=(10,4)$ has upper bound $60$ by existence, and the $E_8$ row $(6,8)$ is certified by the Fisher bound and $E_8$ existence). Specifically, the admissible all-degree LP class consists of continuous functions $f \ge 0$ on $[0,1]$ represented pointwise by a Gegenbauer series $f(q) = \sum_{k\ge 0} f_k P_{2k}(\sqrt{q})$ that converges at $q=1$ to $f(1)$ (excluding arbitrary $L^2$ modifications on measure-zero sets or at the endpoint), with $f_0 = 1$ and $f_k \le 0$ for all $k > s$. Endpoint convergence together with eventual non-positivity ($f_k \le 0$ for $k>s$) yields $\sum_{k\ge 0}|f_k| < \infty$ and hence uniform absolute convergence on $[0,1]$ via $|P_{2k}| \le 1$, giving the weighted design bound $f(1)/N \le f(1)\sum_i w_i^2 \le \sum_{i,j} w_i w_j f((x_i \cdot x_j)^2) \le 1$. Letting $Z$ denote a single coordinate on $S^{d-2}$ with even moments $\mathbb{E}[Z^{2j}] = (1/2)_j/((d-1)/2)_j$, the Laplace integral bound $|P_{2k}(\sqrt{q})| \le \mathbb{E}[(q+(1-q)Z^2)^k]$ is non-increasing in $k$, so verifying $\int P_{2k}\,d\mu = 0$ ($1 \le k \le s$), $\int P_{2k}\,d\mu \ge 0$ ($s < k \le K_{\mathrm{tail}}$), and the interior-atom tail sum $\sum_{q_i < 1} w_i\,\mathbb{E}[(q_i+(1-q_i)Z^2)^{K_{\mathrm{tail}}}] \le 1/B$ implies $\int P_{2k}\,d\mu \ge 0$ for \emph{all} $k \ge 1$. Integrating any admissible $f$ against $\mu$ gives $f(1)/B \le \int f\,d\mu \le f_0 = 1$, certifying that the full all-degree $1$-dimensional LP optimum lies in $(B-1, B]$ (so its integer ceiling is $B$). While floating-point LP was used offline to discover those certificates, both verification scripts (\texttt{verify\_unified\_theorem.py} and \texttt{verify\_lp\_benchmarks.py}) execute purely in exact rational arithmetic with zero floating-point operations. Machine-checked formalization in a proof assistant such as Lean~4, as well as $3$-point SDP bounds for individual spaces (including $\RP^5(6,6)$), are left for future work.
+
+\section*{Acknowledgments and AI Assistance Disclosure}
+Large language models were used as collaborative tools for mathematical formulation, proof drafting and verification assistance, code implementation, and manuscript editing. All symbolic algebraic identities, spectral checks, and all-degree $1$-dimensional LP benchmark certificates were independently verified in exact rational arithmetic via the standalone Python/SymPy verification suite and release gate in \texttt{verify/}. This release is provided as-is as a research archive; the author takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Andreev2000}
+N.~N.~Andreev,
+\emph{A minimal design of order $11$ on the $3$-sphere},
+Math. Notes \textbf{67} (2000), no.~4, 417--424.
+
+\bibitem{BachocVallentin2008}
+C.~Bachoc and F.~Vallentin,
+\emph{New upper bounds for kissing numbers from semidefinite programming},
+J. Amer. Math. Soc. \textbf{21} (2008), 909--924.
+
+\bibitem{Bailey1935}
+W.~N.~Bailey,
+\emph{Generalized Hypergeometric Series},
+Cambridge Tracts in Mathematics and Mathematical Physics, No.~32, Cambridge Univ. Press, 1935.
+
+\bibitem{BannaiSloane1981}
+E.~Bannai and N.~J.~A.~Sloane,
+\emph{Uniqueness of certain spherical codes},
+Canad. J. Math. \textbf{33} (1981), no.~2, 437--449.
+
+\bibitem{BannaiBannai2009}
+E.~Bannai and E.~Bannai,
+\emph{A survey on spherical designs and algebraic combinatorics on spheres},
+European J. Combin. \textbf{30} (2009), no.~6, 1392--1425.
+
+\bibitem{BannaiDamerell1979}
+E.~Bannai and R.~M.~Damerell,
+\emph{Tight spherical designs, I},
+J. Math. Soc. Japan \textbf{31} (1979), no.~1, 199--207.
+
+\bibitem{BannaiDamerell1980}
+E.~Bannai and R.~M.~Damerell,
+\emph{Tight spherical designs, II},
+J. London Math. Soc. (2) \textbf{21} (1980), 13--30.
+
+\bibitem{BannaiIto1984}
+E.~Bannai and T.~Ito,
+\emph{Algebraic Combinatorics I: Association Schemes},
+Benjamin/Cummings, Menlo Park, CA, 1984.
+
+\bibitem{BRV2013}
+A.~Bondarenko, D.~Radchenko, and M.~Viazovska,
+\emph{Optimal asymptotic bounds for spherical designs},
+Ann. of Math. (2) \textbf{178} (2013), no.~2, 443--452.
+
+\bibitem{Boumova1999}
+S.~Boumova, P.~Boyvalenkov, and D.~Danev,
+\emph{Necessary conditions for existence of some designs in polynomial metric spaces},
+European J. Combin. \textbf{20} (1999), no.~3, 213--225.
+
+\bibitem{BoyvalenkovNikova1997}
+P.~Boyvalenkov and S.~Nikova,
+\emph{On lower bounds on the size of designs in compact symmetric spaces of rank $1$},
+Arch. Math. (Basel) \textbf{68} (1997), no.~1, 81--88.
+
+\bibitem{CohnKumar2007}
+H.~Cohn and A.~Kumar,
+\emph{Universally optimal distribution of points on spheres},
+J. Amer. Math. Soc. \textbf{20} (2007), 99--148.
+
+\bibitem{CohnWoo2012}
+H.~Cohn and J.~Woo,
+\emph{Three-point bounds for energy minimization},
+J. Amer. Math. Soc. \textbf{25} (2012), 929--958.
+
+\bibitem{delaHarpePacheVenkov2005}
+P.~de la Harpe, C.~Pache, and B.~Venkov,
+\emph{Construction of spherical cubature formulas using lattices},
+arXiv:math/0505510, 2005 (Table~7).
+
+\bibitem{deLaat2020}
+D.~de Laat,
+\emph{Moment methods in energy minimization: New bounds for Riesz minimal energy problems},
+Trans. Amer. Math. Soc. \textbf{373} (2020), no.~2, 1407--1453.
+
+\bibitem{deLaatVallentin2015}
+D.~de Laat and F.~Vallentin,
+\emph{A semidefinite programming hierarchy for packing problems in discrete geometry},
+Math. Program. \textbf{151} (2015), no.~2, 529--553.
+
+\bibitem{DGS1975}
+P.~Delsarte, J.~M.~Goethals, and J.~J.~Seidel,
+\emph{Bounds for systems of lines, and Jacobi polynomials},
+Philips Res. Repts. \textbf{30} (1975), 91*--105*.
+
+\bibitem{DGS1977}
+P.~Delsarte, J.~M.~Goethals, and J.~J.~Seidel,
+\emph{Spherical codes and designs},
+Geom. Dedicata \textbf{6} (1977), 363--388.
+
+\bibitem{Dougall1907}
+J.~Dougall,
+\emph{On Vandermonde's theorem, and some more general expansions},
+Proc. Edinburgh Math. Soc. \textbf{25} (1907), 114--132.
+
+\bibitem{Dougall1919}
+J.~Dougall,
+\emph{A theorem of Sonine in Bessel functions, with two extensions to spherical harmonics},
+Proc. Edinburgh Math. Soc. \textbf{37} (1919), 33--47.
+
+\bibitem{FazekasLevenshtein1995}
+G.~Fazekas and V.~I.~Levenshtein,
+\emph{On upper bounds for code distance and covering radius of designs in polynomial metric spaces},
+J. Combin. Theory Ser. A \textbf{70} (1995), no.~2, 267--288.
+
+\bibitem{GlazyrinNozaki2026}
+A.~Glazyrin and H.~Nozaki,
+\emph{Almost tight spherical $2e$-designs},
+arXiv:2611.41200, 2026.
+
+\bibitem{GoodmanWallach2009}
+R.~Goodman and N.~R.~Wallach,
+\emph{Symmetry, Representations, and Invariants},
+Graduate Texts in Mathematics, Vol.~255, Springer, New York, 2009.
+
+\bibitem{Gorbachev2000}
+D.~V.~Gorbachev,
+\emph{On lower bounds for the cardinalities of designs in projective spaces},
+Izv. Tula State Univ. Ser. Math. \textbf{5} (2000), no.~3, 33--37.
+
+\bibitem{Gorbachev2024}
+D.~V.~Gorbachev,
+\emph{Method for solving the Delsarte problem for weighted designs on compact homogeneous spaces},
+Chebyshevskii Sb. \textbf{25} (2024), no.~4, 53--73.
+
+\bibitem{Gorbachev2026}
+D.~V.~Gorbachev,
+\emph{Parametric families of minimal positive cubature formulas of degrees $4$ and $6$ on the $2$-sphere},
+arXiv:2610.14287, 2026.
+
+\bibitem{Hoggar1982}
+S.~G.~Hoggar,
+\emph{$t$-designs in projective spaces},
+European J. Combin. \textbf{3} (1982), no.~3, 233--254.
+
+\bibitem{Levenshtein1992}
+V.~I.~Levenshtein,
+\emph{Designs as maximum codes in polynomial metric spaces},
+Acta Appl. Math. \textbf{25} (1992), 1--82.
+
+\bibitem{Lyubich2009}
+Yu.~I.~Lyubich,
+\emph{Lower bounds for projective designs, cubature formulas and related isometric embeddings},
+European J. Combin. \textbf{30} (2009), no.~4, 841--852.
+
+\bibitem{LyubichVaserstein1993}
+Yu.~I.~Lyubich and L.~N.~Vaserstein,
+\emph{Isometric embeddings between classical Banach spaces, cubature formulas, and spherical designs},
+Geom. Dedicata \textbf{47} (1993), 327--362.
+
+\bibitem{MohammadpourWaldron2019}
+M.~Mohammadpour and S.~Waldron,
+\emph{Constructing high order spherical designs as a union of two of lower order},
+arXiv:1912.07151 [math.MG], 2019 (p.~13, ST~35, 63-line weighted projective $3$-design).
+
+\bibitem{Musin2008}
+O.~R.~Musin,
+\emph{The kissing number in four dimensions},
+Ann. of Math. (2) \textbf{168} (2008), 1--32.
+
+\bibitem{Reznick1992}
+B.~Reznick,
+\emph{Sums of even powers of real linear forms},
+Mem. Amer. Math. Soc. \textbf{96} (1992), no.~463.
+
+\bibitem{Scott2008}
+A.~J.~Scott,
+\emph{Optimizing quantum process tomography with unitary $2$-designs},
+J. Phys. A: Math. Theor. \textbf{41} (2008), 055308, arXiv:0711.1017 (Table~I).
+
+\bibitem{Yudin1997}
+V.~A.~Yudin,
+\emph{Lower bounds for spherical designs},
+Izv. Math. \textbf{61} (1997), no.~3, 673--683.
+
+\end{thebibliography}
+
+\end{document}

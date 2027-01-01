@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification suite, please cite it as below."
+type: software
+title: "A Unified Closed-Form Rational Lower Bound for Weighted Real Projective Designs via Two O(d)-Equivariant Moment Inequalities"
+version: "1.0.0"
+date-released: "2027-01-01"
+doi: "10.5281/zenodo.25853353"
+authors:
+  - family-names: "Tanaka"
+    given-names: "Yasuyuki"
+    orcid: "https://orcid.org/0009-0002-6706-4562"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/ihcn222/unified-projective-design-bounds"
+license:
+  - "MIT"
+  - "CC-BY-4.0"
+keywords:
+  - "real projective designs"
+  - "spherical designs"
+  - "O(d)-equivariant moment matrices"
+  - "Casimir spectral bound"
+  - "Dougall 5F4 summation"
+  - "exact symbolic verification"
+preferred-citation:
+  type: article
+  title: "A Unified Closed-Form Rational Lower Bound for Weighted Real Projective Designs via Two O(d)-Equivariant Moment Inequalities"
+  authors:
+    - family-names: "Tanaka"
+      given-names: "Yasuyuki"
+      orcid: "https://orcid.org/0009-0002-6706-4562"
+  year: 2027
+  doi: "10.5281/zenodo.25853353"
+  notes: "Preprint (v1.0.0); dual-licensed (MIT for verification code in verify/, CC-BY-4.0 for manuscript and documentation); archived on Zenodo."
