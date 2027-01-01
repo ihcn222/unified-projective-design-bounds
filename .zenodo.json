@@ -1,0 +1,37 @@
+{
+  "title": "A Unified Closed-Form Rational Lower Bound for Weighted Real Projective Designs via Two O(d)-Equivariant Moment Inequalities",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2027-01-01",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Tanaka, Yasuyuki",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0002-6706-4562"
+    }
+  ],
+  "description": "<p>We establish an explicit, closed-form rational lower bound N_uni(d, 2s) on the cardinality N of any positively weighted projective s-design on RP^{d-1} (equivalently, any positively weighted antipodal spherical 2s-design of 2N points, i.e., N antipodal pairs with weights w_i/2, on S^{d-1}) for all dimensions d &ge; 4 and strengths s &ge; 2 whenever Q(d, s) &gt; 0 (unconditionally true for all s &ge; 3 and 4 &le; d &le; s^2 - 1; for Q(d, s) &le; 0 only the Fisher bound applies). Proved purely algebraically with no SDP/LP solvers, no floating-point arithmetic, and no equal-weight restriction. We also prove a universal one-line so(d) Casimir spectral upper bound A(a_{2a}) &preceq; ((a+d-2)/a) I and establish an exact 15-irrep exhaustion theorem on RP^5(6,6) delimiting scalar degree-2 Matrix-SOS cubic caps at c_cap = 143/35. Includes the full LaTeX source, compiled PDF, standalone exact rational SymPy verification suite (7/7 blocks), exact rational all-degree 1D LP benchmark certificates (9/9), and SHA-256 manifest. Dual-licensed: CC-BY-4.0 for the manuscript and documentation (paper/, README.md), MIT License for the verification scripts in verify/.</p>",
+  "keywords": [
+    "real projective designs",
+    "spherical designs",
+    "cubature formulas",
+    "harmonic analysis on spheres",
+    "O(d)-equivariant moment matrices",
+    "Casimir spectral bound",
+    "Dougall 5F4 summation",
+    "Pfaff-Saalschutz 3F2",
+    "exact symbolic verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ihcn222/unified-projective-design-bounds",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ],
+  "doi": "10.5281/zenodo.25853353"
+}
